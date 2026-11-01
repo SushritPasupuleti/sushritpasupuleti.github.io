@@ -17,6 +17,12 @@ import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import rehypeVideo from 'rehype-video';
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import mermaid from "mermaid";
+import katex from "katex";
+import "katex/dist/katex.min.css";
 import { FiSun, FiMoon } from "react-icons/fi";
 import { getReadTime } from "../../src/utils";
 
@@ -34,9 +40,85 @@ const lightPalette = {
 };
 
 const mono = "'JetBrains Mono', 'Fira Code', 'Source Code Pro', monospace";
+const mermaidApi = (mermaid as any).default ?? mermaid;
 
-function getTerminalComponents(c: typeof darkPalette): Partial<Components> {
+const escapeHtml = (value: string): string => value
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/\"/g, "&quot;")
+  .replace(/'/g, "&#39;");
+
+const MermaidBlock = ({ chart, theme }: { chart: string; theme: "dark" | "default" }) => {
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    mermaidApi.initialize({
+      startOnLoad: false,
+      securityLevel: "loose",
+      theme,
+    });
+
+    if (!chart.trim() || !containerRef.current) return;
+
+    let isCancelled = false;
+
+    const renderChart = async () => {
+      try {
+        const { svg } = await mermaidApi.render(`mermaid-${Math.random().toString(36).slice(2)}`, chart);
+        if (!isCancelled && containerRef.current) {
+          containerRef.current.innerHTML = svg;
+        }
+      } catch (error) {
+        if (!isCancelled && containerRef.current) {
+          containerRef.current.innerHTML = `<pre style="white-space: pre-wrap; font-family: ${mono}; margin: 0; color: #ff6b6b;">${escapeHtml(chart)}</pre>`;
+        }
+      }
+    };
+
+    renderChart();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [chart, theme]);
+
+  return <div ref={containerRef} style={{ margin: "1.25rem 0", overflowX: "auto" }} />;
+};
+
+const LatexBlock = ({ value }: { value: string }) => {
+  const html = useMemo(() => {
+    const trimmed = value.trim();
+    if (!trimmed) return "";
+
+    try {
+      return katex.renderToString(trimmed, {
+        displayMode: true,
+        throwOnError: false,
+        output: "htmlAndMathml",
+      });
+    } catch {
+      return `<pre style="white-space: pre-wrap; font-family: ${mono}; margin: 0; color: #ff6b6b;">${escapeHtml(trimmed)}</pre>`;
+    }
+  }, [value]);
+
+  return <div dangerouslySetInnerHTML={{ __html: html }} style={{ overflowX: "auto", margin: "1.25rem 0", fontFamily: mono }} />;
+};
+
+function getTerminalComponents(c: typeof darkPalette, isDark: boolean): Partial<Components> {
   return {
+  pre: ({ children }) => {
+    const child = React.Children.toArray(children)[0];
+    if (React.isValidElement(child) && (child.type === MermaidBlock || child.type === LatexBlock)) {
+      return <>{children}</>;
+    }
+
+    return (
+      <pre style={{ background: c.bg, border: `1px solid ${c.border}`, borderLeft: `3px solid ${c.green}`, padding: "1rem", overflowX: "auto", fontSize: "0.85em", fontFamily: mono, margin: "1.25rem 0", borderRadius: "2px" }}>{children}</pre>
+    );
+  },
   h1: ({ children }) => (
     <h1 style={{ color: c.green, fontFamily: mono, fontSize: "1.3rem", fontWeight: 700, borderBottom: `1px dashed ${c.separator}`, paddingBottom: "0.5rem", marginTop: "2rem" }}>
       <span style={{ color: c.dim, fontWeight: 400, fontSize: "0.8em" }}> </span>{children}
@@ -70,6 +152,17 @@ function getTerminalComponents(c: typeof darkPalette): Partial<Components> {
     <em style={{ color: c.muted, fontStyle: "italic" }}>{children}</em>
   ),
   code: ({ className, children, ...props }) => {
+    const rawText = String(children).replace(/\n$/, "");
+    const language = className?.replace(/^language-/, "").toLowerCase() ?? "";
+
+    if (language === "mermaid") {
+      return <MermaidBlock chart={rawText} theme={isDark ? "dark" : "default"} />;
+    }
+
+    if (["latex", "tex", "math"].includes(language)) {
+      return <LatexBlock value={rawText} />;
+    }
+
     const isInline = !className;
     if (isInline) {
       return (
@@ -80,9 +173,6 @@ function getTerminalComponents(c: typeof darkPalette): Partial<Components> {
       <code className={className} style={{ fontFamily: mono, fontSize: "0.85em", color: c.text }} {...props}>{children}</code>
     );
   },
-  pre: ({ children }) => (
-    <pre style={{ background: c.bg, border: `1px solid ${c.border}`, borderLeft: `3px solid ${c.green}`, padding: "1rem", overflowX: "auto", fontSize: "0.85em", fontFamily: mono, margin: "1.25rem 0", borderRadius: "2px" }}>{children}</pre>
-  ),
   blockquote: ({ children }) => (
     <div style={{ display: "flex", gap: "0.5rem", margin: "1rem 0", fontFamily: mono, fontSize: "0.85rem", lineHeight: 1.8 }}>
       <div style={{ display: "flex", flexDirection: "column" as const, alignItems: "center", flexShrink: 0, color: c.green, userSelect: "none" as const, fontSize: "0.75rem", lineHeight: "1.4" }}>
@@ -216,7 +306,7 @@ const BlogPost = ({
   // matches the SSR output (next-themes resolves the real theme only on the client).
   const isDark = mounted ? theme === "dark" : false;
   const c = isDark ? darkPalette : lightPalette;
-  const terminalComponents = getTerminalComponents(c);
+  const terminalComponents = getTerminalComponents(c, isDark);
 
   const bootLines = useMemo(() => [
     { command: `cd ~/blogs`, output: ["~/blogs"] },
@@ -415,7 +505,13 @@ const BlogPost = ({
             fontSize: "0.9rem",
           }}
         >
-          <ReactMarkdown components={terminalComponents} rehypePlugins={[rehypeSanitize, rehypeVideo]}>{content}</ReactMarkdown>
+          <ReactMarkdown
+            components={terminalComponents}
+            remarkPlugins={[remarkGfm, remarkMath]}
+            rehypePlugins={[rehypeSanitize, rehypeVideo, rehypeKatex]}
+          >
+            {content}
+          </ReactMarkdown>
         </div>
 
         {/* Bottom divider */}
