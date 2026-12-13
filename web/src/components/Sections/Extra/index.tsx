@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { useTerminalTheme, mono } from "../../../terminal-theme";
 import TuiSectionHeader from "../../TuiSectionHeader";
+import FeaturedTalks from "./SpeakingCarousel";
 
 const extra: any = [
 	"Published my first Application (SAM, mentioned above) at the age of 15, all while organically growing a dedicated blog, FB Page to promote it.",
@@ -14,6 +15,7 @@ const extra: any = [
 	"Have been a part of the Microsoft for Startups Program for skillShack(⚡);",
 	"Help out local startups with their tech needs (Web Dev, App Dev, UI/UX, System Design, DevOps, Hiring and Marketing) from time to time.",
 	"Gave a TedX talk at the age of 17 (Mentioned above)",
+	"Co-presented a GDG Talk:Running Fast, Explainable and Governed AI with Lyric AI with Ravi Tadepalli (Country Head, Lyric), using agent-driven healthcare chart audits as a case study.",
 	"I mentor students and help them with their projects and career guidance. Also host webinars for colleges (Mentioned below).",
 	"I daily drive Neovim as my main editor, with a custom config that I've been working putting together to act as an IDE replacement for my needs.",
 	"I started using NixOS as my daily driver recently, and have a hyper-customized setup for my needs, that can be deployed on any machine with a single command.",
@@ -24,6 +26,7 @@ function ExtraSection() {
 	const { c } = useTerminalTheme();
 	return (
 		<div>
+			<FeaturedTalks />
 			<TuiSectionHeader c={c} command="cat -n extras.log" output={`${extra.length + 1} lines`} />
 			<div style={{
 				border: `1px solid ${c.border}`,

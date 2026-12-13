@@ -3,7 +3,6 @@ import React, { useState, useCallback, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Hero from '../src/components/Hero';
-import TedxSection from '../src/components/Sections/TedX';
 import SkillsSection from '../src/components/Sections/Skills';
 import ToolsSection from '../src/components/Sections/Tools';
 import WorkExperienceSection from '../src/components/Sections/WorkExperience';
