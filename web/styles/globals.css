@@ -23,6 +23,57 @@ a {
   box-sizing: border-box;
 }
 
+.rss-subscribe-panel {
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rss-subscribe-panel:hover,
+.rss-subscribe-panel:focus-within {
+  border-color: #3a5a3a;
+  box-shadow: 0 0 0 1px rgba(0, 255, 65, 0.08);
+}
+
+.rss-subscribe__primary {
+  transition: filter 0.16s ease, transform 0.16s ease;
+}
+
+.rss-subscribe__primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.rss-subscribe__confirm:hover {
+  border-color: #00bfff !important;
+  color: #00bfff !important;
+}
+
+.rss-subscribe-help > summary {
+  list-style: none;
+}
+
+.rss-subscribe-help > summary::-webkit-details-marker {
+  display: none;
+}
+
+.rss-subscribe-help__marker::before {
+  content: "+";
+}
+
+.rss-subscribe-help[open] .rss-subscribe-help__marker::before {
+  content: "−";
+}
+
+html[class*="light"] .rss-subscribe-panel:hover,
+html[class*="light"] .rss-subscribe-panel:focus-within {
+  border-color: #9bb99b;
+  box-shadow: 0 0 0 1px rgba(26, 122, 46, 0.08);
+}
+
+html[class*="light"] .rss-subscribe__confirm:hover {
+  border-color: #0055a0 !important;
+  color: #0055a0 !important;
+}
+
 /* Terminal cursor blink */
 @keyframes blink {
   0%, 100% { opacity: 1; }
