@@ -98,7 +98,7 @@ export const BOOKS: Book[] = [
     tags: ['fiction', 'fantasy', 'adventure'],
   },
   {
-    isbn13: '9780547928197',
+    isbn13: '9780547928210',
     title: 'The Lord of the Rings: The Fellowship of the Ring',
     author: 'J.R.R. Tolkien',
     year: 1954,
@@ -114,7 +114,7 @@ export const BOOKS: Book[] = [
     tags: ['fiction', 'fantasy', 'epic'],
   },
   {
-    isbn13: '9780547928210',
+    isbn13: '9780547928197',
     title: 'The Lord of the Rings: The Return of the King',
     author: 'J.R.R. Tolkien',
     year: 1955,
@@ -122,7 +122,7 @@ export const BOOKS: Book[] = [
     tags: ['fiction', 'fantasy', 'epic'],
   },
   {
-    isbn13: '9780062503404',
+    isbn13: '9780679762881',
     title: 'High Output Management',
     author: 'Andrew S. Grove',
     year: 1983,
@@ -154,7 +154,7 @@ export const BOOKS: Book[] = [
     tags: ['entrepreneurship', 'business', 'startups'],
   },
   {
-    isbn13: '9780553345438',
+    isbn13: '9780553345834',
     title: "What They Don't Teach You at Harvard Business School",
     author: 'Mark H. McCormack',
     year: 1984,
@@ -322,7 +322,7 @@ export const BOOKS: Book[] = [
     tags: ['leadership', 'engineering', 'management'],
   },
   {
-    isbn13: '9781492097716',
+    isbn13: '9781098112226',
     title: 'Software Architecture Metrics',
     author: 'Christian Ciceri',
     year: 2021,
@@ -343,7 +343,7 @@ export const BOOKS: Book[] = [
     title: 'Impact Players',
     author: 'Liz Wiseman',
     year: 2021,
-    status: 'want-to-read',
+    status: 'read',
     tags: ['leadership', 'career', 'productivity'],
   },
   {
@@ -351,7 +351,7 @@ export const BOOKS: Book[] = [
     title: 'How to Do Things You Hate',
     author: 'Peter Hollins',
     year: 2023,
-    status: 'want-to-read',
+    status: 'read',
     tags: ['self-help', 'productivity', 'discipline'],
   },
   {
@@ -359,7 +359,7 @@ export const BOOKS: Book[] = [
     title: "The Manager's Path",
     author: 'Camille Fournier',
     year: 2017,
-    status: 'want-to-read',
+    status: 'read',
     tags: ['management', 'engineering', 'leadership'],
   },
   {
@@ -411,7 +411,7 @@ export const BOOKS: Book[] = [
     tags: ['leadership', 'management', 'growth'],
   },
   {
-    isbn13: '9781958274040',
+    isbn13: '9781953953216',
     title: 'Scaling People',
     author: 'Claire Hughes Johnson',
     year: 2023,
@@ -449,5 +449,37 @@ export const BOOKS: Book[] = [
     year: 2018,
     status: 'want-to-read',
     tags: ['devops', 'metrics', 'engineering', 'management'],
+  },
+  {
+    isbn13: '9781594484803',
+    title: 'Drive: The Surprising Truth About What Motivates Us',
+    author: 'Daniel H. Pink',
+    year: 2011,
+    status: 'read',
+    tags: ['motivation', 'psychology', 'business'],
+  },
+  {
+    isbn13: '9780670923175',
+    title: "Leaders Eat Last: Why Some Teams Pull Together and Others Don't",
+    author: 'Simon Sinek',
+    year: 2014,
+    status: 'want-to-read',
+    tags: ['leadership', 'teams', 'culture'],
+  },
+  {
+    isbn13: '9780593716625',
+    title: 'The Art of Spending Money: Simple Choices for a Richer Life',
+    author: 'Morgan Housel',
+    year: 2025,
+    status: 'read',
+    tags: ['finance', 'personal-finance', 'psychology'],
+  },
+  {
+    isbn13: '9780857197689',
+    title: 'The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness',
+    author: 'Morgan Housel',
+    year: 2020,
+    status: 'read',
+    tags: ['finance', 'personal-finance', 'psychology'],
   },
 ];

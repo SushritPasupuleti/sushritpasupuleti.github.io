@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "cache-books": "node scripts/cache-books.js",
-    "prebuild": "node scripts/generate-rss.js && yarn cache-books",
-    "build": "next build",
+    "build": "node scripts/generate-rss.js && yarn cache-books && next build",
     "start": "next start",
     "lint": "next lint",
     "serve": "yarn dlx serve out"

@@ -19,6 +19,6 @@ Run `node resume/generate.js` and review the `resume/resume.tex` diff. For the P
 
 ## Refresh the GitHub Pages export
 
-- From `web/`, `yarn build` exports to `out/` and its prebuild script refreshes the reading-list cache. For an unrelated edit, `yarn exec next build` uses the existing cache without refreshing book metadata.
+- From `web/`, `yarn build` regenerates the RSS feed and reading-list cache before exporting to `out/`. For an unrelated edit, `yarn exec next build` uses the existing cache without refreshing book metadata.
 - `make -C web prepare` replaces top-level `assets/` and `_next/` and copies the export to the root. If those directories contain local work, merge the relevant export files instead. Keep the generated HTML and its matching Next.js build manifest, route data, scripts, and styles together so client-side navigation uses the new build.
 - Check the requested content in the exported HTML and verify its local assets. Review generated changes to confirm they belong to the build and preserve unrelated work.

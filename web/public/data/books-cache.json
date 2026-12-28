@@ -2,7 +2,7 @@
   "9780241290873": {
     "isbn13": "9780241290873",
     "title": "Measure What Matters",
-    "author": "",
+    "author": "John Doerr",
     "year": 2018,
     "status": "read",
     "rating": 4.5,
@@ -11,12 +11,13 @@
       "business",
       "goals"
     ],
-    "description": ""
+    "description": "",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780241290873-M.jpg?default=false"
   },
   "9780132350884": {
     "isbn13": "9780132350884",
     "title": "Clean Code",
-    "author": "",
+    "author": "Robert C. Martin",
     "year": 2008,
     "status": "read",
     "rating": 4,
@@ -32,7 +33,7 @@
   "9780201633610": {
     "isbn13": "9780201633610",
     "title": "Design Patterns",
-    "author": "",
+    "author": "Gang of Four",
     "year": 1994,
     "status": "reading",
     "rating": 4,
@@ -48,7 +49,7 @@
   "9780135957059": {
     "isbn13": "9780135957059",
     "title": "The Pragmatic Programmer",
-    "author": "",
+    "author": "David Thomas, Andrew Hunt",
     "year": 2019,
     "status": "read",
     "rating": 4.5,
@@ -64,7 +65,7 @@
   "9781524797096": {
     "isbn13": "9781524797096",
     "title": "The Culture Code",
-    "author": "",
+    "author": "Daniel Coyle",
     "year": 2018,
     "status": "read",
     "tags": [
@@ -77,8 +78,8 @@
   },
   "9781529038347": {
     "isbn13": "9781529038347",
-    "title": "Radical Candor : Fully Revised and Updated Edition",
-    "author": "",
+    "title": "Radical Candor",
+    "author": "Kim Scott",
     "year": 2017,
     "status": "read",
     "tags": [
@@ -92,8 +93,8 @@
   },
   "9781422158012": {
     "isbn13": "9781422158012",
-    "title": "HBR's 10 must reads on managing people",
-    "author": "",
+    "title": "HBR's 10 Must Reads on Managing People",
+    "author": "Harvard Business Review",
     "year": 2011,
     "status": "read",
     "tags": [
@@ -108,7 +109,7 @@
   "9781540900937": {
     "isbn13": "9781540900937",
     "title": "101 Ways to Be Less Stressed",
-    "author": "",
+    "author": "Dr. Caroline Leaf",
     "year": 2022,
     "status": "want-to-read",
     "tags": [
@@ -117,12 +118,13 @@
       "self-help"
     ],
     "description": "",
-    "pageCount": 160
+    "pageCount": 160,
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781540900937-M.jpg?default=false"
   },
   "9780547928227": {
     "isbn13": "9780547928227",
     "title": "The Hobbit",
-    "author": "",
+    "author": "J.R.R. Tolkien",
     "year": 1937,
     "status": "want-to-read",
     "tags": [
@@ -134,40 +136,11 @@
     "pageCount": 300,
     "coverUrl": "https://covers.openlibrary.org/b/id/12003329-M.jpg"
   },
-  "9780547928197": {
-    "isbn13": "9780547928197",
-    "title": "The Return of the King: Being the Third Part of the Lord of the Rings",
-    "author": "",
-    "year": 1954,
-    "status": "read",
-    "tags": [
-      "fiction",
-      "fantasy",
-      "epic"
-    ],
-    "description": "",
-    "pageCount": 432,
-    "coverUrl": "https://covers.openlibrary.org/b/id/8598377-M.jpg"
-  },
-  "9780547928203": {
-    "isbn13": "9780547928203",
-    "title": "The Two Towers",
-    "author": "",
-    "year": 1954,
-    "status": "read",
-    "tags": [
-      "fiction",
-      "fantasy",
-      "epic"
-    ],
-    "description": "",
-    "coverUrl": "https://covers.openlibrary.org/b/id/14625715-M.jpg"
-  },
   "9780547928210": {
     "isbn13": "9780547928210",
-    "title": "The Fellowship of the Ring",
-    "author": "",
-    "year": 1955,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "author": "J.R.R. Tolkien",
+    "year": 1954,
     "status": "read",
     "tags": [
       "fiction",
@@ -178,10 +151,39 @@
     "pageCount": 398,
     "coverUrl": "https://covers.openlibrary.org/b/id/12373902-M.jpg"
   },
-  "9780062503404": {
-    "isbn13": "9780062503404",
-    "title": "Companion to Narnia A Complete Illustrated Guide to Themes, Characters, and Events of C.S. Lewis's Imaginary World",
-    "author": "",
+  "9780547928203": {
+    "isbn13": "9780547928203",
+    "title": "The Lord of the Rings: The Two Towers",
+    "author": "J.R.R. Tolkien",
+    "year": 1954,
+    "status": "read",
+    "tags": [
+      "fiction",
+      "fantasy",
+      "epic"
+    ],
+    "description": "",
+    "coverUrl": "https://covers.openlibrary.org/b/id/14625715-M.jpg"
+  },
+  "9780547928197": {
+    "isbn13": "9780547928197",
+    "title": "The Lord of the Rings: The Return of the King",
+    "author": "J.R.R. Tolkien",
+    "year": 1955,
+    "status": "read",
+    "tags": [
+      "fiction",
+      "fantasy",
+      "epic"
+    ],
+    "description": "",
+    "pageCount": 432,
+    "coverUrl": "https://covers.openlibrary.org/b/id/8598377-M.jpg"
+  },
+  "9780679762881": {
+    "isbn13": "9780679762881",
+    "title": "High Output Management",
+    "author": "Andrew S. Grove",
     "year": 1983,
     "status": "read",
     "tags": [
@@ -189,12 +191,12 @@
       "business",
       "productivity"
     ],
-    "description": ""
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780679762881-M.jpg?default=false"
   },
   "9780140449334": {
     "isbn13": "9780140449334",
-    "title": "Meditations (Penguin Classics)",
-    "author": "",
+    "title": "Meditations",
+    "author": "Marcus Aurelius",
     "year": 180,
     "status": "want-to-read",
     "tags": [
@@ -209,7 +211,7 @@
   "9781647431747": {
     "isbn13": "9781647431747",
     "title": "How to Listen with Intention",
-    "author": "",
+    "author": "Patrick King",
     "year": 2020,
     "status": "reading",
     "tags": [
@@ -231,12 +233,13 @@
       "entrepreneurship",
       "business",
       "startups"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9788189945206-M.jpg?default=false"
   },
-  "9780553345438": {
-    "isbn13": "9780553345438",
-    "title": "It Was Gonna Be Like Paris",
-    "author": "",
+  "9780553345834": {
+    "isbn13": "9780553345834",
+    "title": "What They Don't Teach You at Harvard Business School",
+    "author": "Mark H. McCormack",
     "year": 1984,
     "status": "read",
     "tags": [
@@ -244,14 +247,12 @@
       "career",
       "wisdom"
     ],
-    "description": "",
-    "pageCount": 176,
-    "coverUrl": "https://covers.openlibrary.org/b/id/369389-M.jpg"
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780553345834-M.jpg?default=false"
   },
   "9781473695993": {
     "isbn13": "9781473695993",
     "title": "Brief Answers to the Big Questions",
-    "author": "",
+    "author": "Stephen Hawking",
     "year": 2018,
     "status": "read",
     "tags": [
@@ -266,7 +267,7 @@
   "9780451205360": {
     "isbn13": "9780451205360",
     "title": "The Richest Man in Babylon",
-    "author": "",
+    "author": "George S. Clason",
     "year": 1926,
     "status": "read",
     "tags": [
@@ -289,7 +290,8 @@
       "devops",
       "observability",
       "programming"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9789355421708-M.jpg?default=false"
   },
   "9789355423146": {
     "isbn13": "9789355423146",
@@ -302,7 +304,8 @@
       "devops",
       "ci-cd",
       "programming"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9789355423146-M.jpg?default=false"
   },
   "9781098144210": {
     "isbn13": "9781098144210",
@@ -314,12 +317,13 @@
       "devops",
       "platform",
       "engineering"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781098144210-M.jpg?default=false"
   },
   "9780321125217": {
     "isbn13": "9780321125217",
     "title": "Domain-Driven Design",
-    "author": "",
+    "author": "Eric Evans",
     "year": 2003,
     "status": "read",
     "tags": [
@@ -334,7 +338,7 @@
   "9781847941107": {
     "isbn13": "9781847941107",
     "title": "Scrum",
-    "author": "",
+    "author": "Jeff Sutherland",
     "year": 2014,
     "status": "reading",
     "tags": [
@@ -356,12 +360,13 @@
       "communication",
       "social-skills",
       "self-improvement"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781647432041-M.jpg?default=false"
   },
   "9780399592522": {
     "isbn13": "9780399592522",
-    "title": "Dare to lead",
-    "author": "",
+    "title": "Dare to Lead",
+    "author": "Brené Brown",
     "year": 2018,
     "status": "read",
     "tags": [
@@ -375,8 +380,8 @@
   },
   "9781492032649": {
     "isbn13": "9781492032649",
-    "title": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",
-    "author": "",
+    "title": "Hands-On Machine Learning with Scikit-Learn and TensorFlow",
+    "author": "Aurélien Géron",
     "year": 2019,
     "status": "read",
     "tags": [
@@ -390,8 +395,8 @@
   },
   "9781491978511": {
     "isbn13": "9781491978511",
-    "title": "Learning TensorFlow",
-    "author": "",
+    "title": "TensorFlow for Deep Learning",
+    "author": "Bharath Ramsundar",
     "year": 2017,
     "status": "read",
     "tags": [
@@ -405,8 +410,8 @@
   },
   "9781449373320": {
     "isbn13": "9781449373320",
-    "title": "Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems",
-    "author": "",
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
     "year": 2017,
     "status": "read",
     "tags": [
@@ -421,7 +426,7 @@
   "9780596009588": {
     "isbn13": "9780596009588",
     "title": "Linux System Programming",
-    "author": "",
+    "author": "Robert Love",
     "year": 2007,
     "status": "want-to-read",
     "tags": [
@@ -444,12 +449,13 @@
       "ai",
       "machine-learning",
       "engineering"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9789355426666-M.jpg?default=false"
   },
   "9781491950357": {
     "isbn13": "9781491950357",
-    "title": "Building Microservices: Designing Fine-Grained Systems",
-    "author": "",
+    "title": "Building Microservices",
+    "author": "Sam Newman",
     "year": 2015,
     "status": "read",
     "tags": [
@@ -471,7 +477,8 @@
       "microservices",
       "migration",
       "architecture"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781492047421-M.jpg?default=false"
   },
   "9781492057840": {
     "isbn13": "9781492057840",
@@ -483,12 +490,13 @@
       "microservices",
       "event-driven",
       "architecture"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781492057840-M.jpg?default=false"
   },
   "9789351362975": {
     "isbn13": "9789351362975",
     "title": "Breaking Out and Making Big",
-    "author": "",
+    "author": "Niharika Desai",
     "year": 2022,
     "status": "want-to-read",
     "tags": [
@@ -496,12 +504,13 @@
       "career",
       "women-in-tech"
     ],
-    "description": ""
+    "description": "",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9789351362975-M.jpg?default=false"
   },
   "9781942788812": {
     "isbn13": "9781942788812",
     "title": "Team Topologies",
-    "author": "",
+    "author": "Matthew Skelton",
     "year": 2019,
     "status": "read",
     "tags": [
@@ -524,12 +533,13 @@
       "leadership",
       "engineering",
       "management"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781492054801-M.jpg?default=false"
   },
-  "9781492097716": {
-    "isbn13": "9781492097716",
-    "title": "Hands-On Differential Privacy",
-    "author": "",
+  "9781098112226": {
+    "isbn13": "9781098112226",
+    "title": "Software Architecture Metrics",
+    "author": "Christian Ciceri",
     "year": 2021,
     "status": "read",
     "tags": [
@@ -537,8 +547,7 @@
       "metrics",
       "software-engineering"
     ],
-    "description": "",
-    "pageCount": 362
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781098112226-M.jpg?default=false"
   },
   "9781491963593": {
     "isbn13": "9781491963593",
@@ -551,48 +560,52 @@
       "mlops",
       "devops",
       "engineering"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781491963593-M.jpg?default=false"
   },
   "9780063215016": {
     "isbn13": "9780063215016",
     "title": "Impact Players",
     "author": "Liz Wiseman",
     "year": 2021,
-    "status": "want-to-read",
+    "status": "read",
     "tags": [
       "leadership",
       "career",
       "productivity"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780063215016-M.jpg?default=false"
   },
   "9788183286312": {
     "isbn13": "9788183286312",
     "title": "How to Do Things You Hate",
     "author": "Peter Hollins",
     "year": 2023,
-    "status": "want-to-read",
+    "status": "read",
     "tags": [
       "self-help",
       "productivity",
       "discipline"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9788183286312-M.jpg?default=false"
   },
   "9789352135479": {
     "isbn13": "9789352135479",
     "title": "The Manager's Path",
     "author": "Camille Fournier",
     "year": 2017,
-    "status": "want-to-read",
+    "status": "read",
     "tags": [
       "management",
       "engineering",
       "leadership"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9789352135479-M.jpg?default=false"
   },
   "9781492063490": {
     "isbn13": "9781492063490",
-    "title": "Data Governance",
-    "author": "",
+    "title": "Data Governance: The Definitive Guide",
+    "author": "Evren Eryurek, Uri Gilad, Valliappa Lakshmanan",
     "year": 2021,
     "status": "want-to-read",
     "tags": [
@@ -600,12 +613,13 @@
       "governance",
       "architecture"
     ],
-    "description": "People, Processes, and Tools to Operationalize Data Trustworthiness"
+    "description": "People, Processes, and Tools to Operationalize Data Trustworthiness",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781492063490-M.jpg?default=false"
   },
   "9781098168346": {
     "isbn13": "9781098168346",
     "title": "AI Value Creators",
-    "author": "",
+    "author": "Rob Thomas, Paul Zikopoulos, Kate Soule",
     "year": 2025,
     "status": "want-to-read",
     "tags": [
@@ -614,7 +628,8 @@
       "strategy"
     ],
     "description": "",
-    "pageCount": 300
+    "pageCount": 300,
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781098168346-M.jpg?default=false"
   },
   "9788183286039": {
     "isbn13": "9788183286039",
@@ -626,12 +641,13 @@
       "productivity",
       "strategy",
       "mindset"
-    ]
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9788183286039-M.jpg?default=false"
   },
   "9780787960759": {
     "isbn13": "9780787960759",
-    "title": "The Five Dysfunctions of a Team: A Leadership Fable",
-    "author": "",
+    "title": "The Five Dysfunctions of a Team",
+    "author": "Patrick Lencioni",
     "year": 2002,
     "status": "want-to-read",
     "tags": [
@@ -646,7 +662,7 @@
   "9781861975133": {
     "isbn13": "9781861975133",
     "title": "Only the Paranoid Survive",
-    "author": "",
+    "author": "Andrew S. Grove",
     "year": 1996,
     "status": "want-to-read",
     "tags": [
@@ -660,8 +676,8 @@
   },
   "9780062699176": {
     "isbn13": "9780062699176",
-    "title": "Multipliers, Revised and Updated",
-    "author": "",
+    "title": "Multipliers: How the Best Leaders Make Everyone Smarter",
+    "author": "Liz Wiseman",
     "year": 2017,
     "status": "want-to-read",
     "tags": [
@@ -673,10 +689,10 @@
     "pageCount": 384,
     "coverUrl": "https://covers.openlibrary.org/b/id/10087916-M.jpg"
   },
-  "9781958274040": {
-    "isbn13": "9781958274040",
-    "title": "Second-Hand Love",
-    "author": "",
+  "9781953953216": {
+    "isbn13": "9781953953216",
+    "title": "Scaling People",
+    "author": "Claire Hughes Johnson",
     "year": 2023,
     "status": "want-to-read",
     "tags": [
@@ -684,13 +700,12 @@
       "leadership",
       "scaling"
     ],
-    "description": "",
-    "pageCount": 50
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781953953216-M.jpg?default=false"
   },
   "9781590282601": {
     "isbn13": "9781590282601",
-    "title": "Discrete mathematics and functional programming",
-    "author": "",
+    "title": "Discrete Mathematics and Functional Programming",
+    "author": "Thomas VanDrunen",
     "year": 2012,
     "status": "want-to-read",
     "tags": [
@@ -699,12 +714,13 @@
       "computer-science"
     ],
     "description": "\"Teaches discrete mathematics in conjunction with computer programming in ML\"--",
-    "pageCount": 670
+    "pageCount": 670,
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781590282601-M.jpg?default=false"
   },
   "9780988262508": {
     "isbn13": "9780988262508",
     "title": "The Phoenix Project",
-    "author": "",
+    "author": "Gene Kim, Kevin Behr, George Spafford",
     "year": 2013,
     "status": "want-to-read",
     "tags": [
@@ -718,8 +734,8 @@
   },
   "9781942788997": {
     "isbn13": "9781942788997",
-    "title": "Unicorn Project",
-    "author": "",
+    "title": "The Unicorn Project",
+    "author": "Gene Kim",
     "year": 2019,
     "status": "want-to-read",
     "tags": [
@@ -729,12 +745,13 @@
       "culture"
     ],
     "description": "",
-    "pageCount": 352
+    "pageCount": 352,
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781942788997-M.jpg?default=false"
   },
   "9781942788331": {
     "isbn13": "9781942788331",
-    "title": "Accelerate: The Science of Lean Software and DevOps",
-    "author": "",
+    "title": "Accelerate",
+    "author": "Nicole Forsgren, Jez Humble, Gene Kim",
     "year": 2018,
     "status": "want-to-read",
     "tags": [
@@ -746,5 +763,57 @@
     "description": "",
     "pageCount": 288,
     "coverUrl": "https://covers.openlibrary.org/b/id/14651184-M.jpg"
+  },
+  "9781594484803": {
+    "isbn13": "9781594484803",
+    "title": "Drive: The Surprising Truth About What Motivates Us",
+    "author": "Daniel H. Pink",
+    "year": 2011,
+    "status": "read",
+    "tags": [
+      "motivation",
+      "psychology",
+      "business"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9781594484803-M.jpg?default=false"
+  },
+  "9780670923175": {
+    "isbn13": "9780670923175",
+    "title": "Leaders Eat Last: Why Some Teams Pull Together and Others Don't",
+    "author": "Simon Sinek",
+    "year": 2014,
+    "status": "want-to-read",
+    "tags": [
+      "leadership",
+      "teams",
+      "culture"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780670923175-M.jpg?default=false"
+  },
+  "9780593716625": {
+    "isbn13": "9780593716625",
+    "title": "The Art of Spending Money: Simple Choices for a Richer Life",
+    "author": "Morgan Housel",
+    "year": 2025,
+    "status": "read",
+    "tags": [
+      "finance",
+      "personal-finance",
+      "psychology"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780593716625-M.jpg?default=false"
+  },
+  "9780857197689": {
+    "isbn13": "9780857197689",
+    "title": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
+    "author": "Morgan Housel",
+    "year": 2020,
+    "status": "read",
+    "tags": [
+      "finance",
+      "personal-finance",
+      "psychology"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780857197689-M.jpg?default=false"
   }
 }

@@ -46,6 +46,9 @@ async function cacheBooksData() {
 
   const cacheDir = path.join(process.cwd(), 'public', 'data');
   const cachePath = path.join(cacheDir, 'books-cache.json');
+  const previousCache = fs.existsSync(cachePath)
+    ? JSON.parse(fs.readFileSync(cachePath, 'utf8'))
+    : {};
 
   // Create directory if it doesn't exist
   if (!fs.existsSync(cacheDir)) {
@@ -58,13 +61,23 @@ async function cacheBooksData() {
     try {
       console.log(`📚 Fetching metadata for: ${book.title}`);
       const metadata = await fetchBookMetadata(book.isbn13);
+      const usefulMetadata = Object.fromEntries(
+        Object.entries(metadata).filter(([, value]) => value !== undefined && value !== null && value !== '')
+      );
       cachedBooks[book.isbn13] = {
+        ...(previousCache[book.isbn13] || {}),
         ...book,
-        ...metadata,
+        ...usefulMetadata,
       };
+      if (!cachedBooks[book.isbn13].coverUrl) {
+        cachedBooks[book.isbn13].coverUrl = `https://covers.openlibrary.org/b/isbn/${book.isbn13}-M.jpg?default=false`;
+      }
 
-      // Rate limiting
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      // Keep the polite delay only when Open Library returned a record. Failed
+      // offline lookups already fall back to source and cached metadata.
+      if (usefulMetadata.title || usefulMetadata.coverUrl) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
     } catch (error) {
       console.error(`❌ Error fetching ${book.title}:`, error);
       cachedBooks[book.isbn13] = book;
