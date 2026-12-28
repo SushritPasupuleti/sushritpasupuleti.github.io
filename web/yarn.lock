@@ -9587,6 +9587,7 @@ __metadata:
     eslint-config-next: "npm:^15.5.0"
     gray-matter: "npm:^4.0.3"
     katex: "npm:^0.19.1"
+    marked: "npm:^16.3.0"
     mermaid: "npm:^12.2.0"
     next: "npm:^15.5.0"
     next-images: "npm:^1.8.5"
