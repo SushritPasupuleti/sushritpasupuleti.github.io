@@ -27,7 +27,10 @@ const RssSubscribe: React.FC<RssSubscribeProps> = ({ compact = false }) => {
   const { theme, resolvedTheme } = useTheme();
   const [ready, setReady] = React.useState(false);
   const [minimized, setMinimized] = React.useState(false);
-  const isDark = (resolvedTheme || theme) === "dark";
+  // `resolvedTheme` can briefly describe the system default while an explicit
+  // saved theme is already active. Honor an explicit choice first so the card
+  // doesn't flash with the opposite palette during hydration.
+  const isDark = theme === "dark" || (theme !== "light" && resolvedTheme === "dark");
   const c = isDark
     ? { bg: "#0a0a0a", surface: "#0d0d0d", border: "#2a2a2a", green: "#00ff41", cyan: "#00bfff", text: "#b0b0b0", dim: "#666", tagBg: "rgba(0,255,65,0.05)" }
     : { bg: "#f5f5f0", surface: "#ffffff", border: "#d0d0c8", green: "#1a7a2e", cyan: "#0055a0", text: "#222222", dim: "#777", tagBg: "rgba(26,122,46,0.08)" };
