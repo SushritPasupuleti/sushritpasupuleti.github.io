@@ -1,6 +1,7 @@
 import React from "react";
 import { FaTwitter, FaLinkedin, FaWhatsapp, FaFacebook, FaReddit } from "react-icons/fa";
 import TerminalLine from "./TerminalLine";
+import RssSubscribe from "./RssSubscribe";
 
 interface ShareSheetProps {
   url: string;
@@ -124,6 +125,9 @@ const ShareSheet: React.FC<ShareSheetProps> = ({ url, title, variant = "cta" }) 
             {link.icon} {link.name}
           </a>
         ))}
+      </div>
+      <div style={{ marginTop: "0.9rem" }}>
+        <RssSubscribe compact />
       </div>
       <TerminalLine variant="close" />
     </div>

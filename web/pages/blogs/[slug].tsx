@@ -7,6 +7,7 @@ import { useTheme as useNextTheme } from "next-themes";
 import Link from "next/link";
 import Head from "next/head";
 import ShareSheet from "../../src/components/ShareSheet";
+import RssSubscribe from "../../src/components/RssSubscribe";
 import TerminalLine from "../../src/components/TerminalLine";
 import FloatingBlogNav from "../../src/components/FloatingBlogNav";
 import Navbar from "../../src/components/Navbar";
@@ -477,6 +478,8 @@ const BlogPost = ({
           )}
           <TerminalLine variant="close" color={c.dim} />
         </div>
+
+        <RssSubscribe />
 
         {/* Share icons */}
         <div style={{ marginBottom: "1.5rem" }}>

@@ -16,6 +16,7 @@ import { getReadTime } from "../../src/utils";
 import BlogSearch from "../../src/components/BlogSearch";
 import Navbar from "../../src/components/Navbar";
 import TerminalBoot from "../../src/components/TerminalBoot";
+import RssSubscribe from "../../src/components/RssSubscribe";
 
 const BLOGS_BOOT_LINES = [
   { command: "cd ~/blogs", output: ["~/blogs"] },
@@ -384,36 +385,7 @@ const BlogsPage = ({
             clearTags={() => setActiveTags([])}
           />
 
-          {/* RSS subscription */}
-          <section
-            aria-label="Subscribe to the blog RSS feed"
-            style={{
-              margin: "1.25rem 0 0.5rem",
-              padding: "0.9rem 1rem",
-              border: `1px solid ${c.tagBorder}`,
-              borderLeft: `3px solid ${c.green}`,
-              borderRadius: "3px",
-              background: c.tagBg,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
-              <a
-                href="/feed.xml"
-                style={{ color: c.green, fontWeight: 700, textDecoration: "none", fontSize: "0.85rem" }}
-              >
-                + Add this blog to your RSS reader
-              </a>
-              <span style={{ color: c.dim, fontSize: "0.75rem" }}>New posts, delivered quietly.</span>
-            </div>
-            <details style={{ marginTop: "0.6rem", fontSize: "0.75rem" }}>
-              <summary style={{ color: c.cyan, cursor: "pointer" }}>How to subscribe</summary>
-              <p style={{ color: c.text, lineHeight: 1.6, margin: "0.5rem 0 0" }}>
-                Open your RSS reader, choose <strong>Add a feed</strong> (or <strong>Subscribe</strong>),
-                then paste <a href="/feed.xml" style={{ color: c.cyan }}> {"https://sushritpasupuleti.github.io/feed.xml"}</a>.
-                You can also click the green link above if your reader is set up to open feed links.
-              </p>
-            </details>
-          </section>
+          <RssSubscribe />
 
           {/* Post listing */}
           <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
