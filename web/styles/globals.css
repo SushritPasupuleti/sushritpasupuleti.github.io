@@ -49,6 +49,14 @@ a {
 
 .rss-subscribe-help > summary {
   list-style: none;
+  width: fit-content !important;
+  max-width: 100%;
+  padding: 0.1rem 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.66rem !important;
+  line-height: 1.4 !important;
 }
 
 .rss-subscribe-help > summary::-webkit-details-marker {
@@ -60,7 +68,35 @@ a {
 }
 
 .rss-subscribe-help[open] .rss-subscribe-help__marker::before {
-  content: "−";
+  content: "-";
+}
+
+.rss-subscribe-help__marker {
+  display: inline-grid;
+  place-items: center;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid currentColor;
+  line-height: 1;
+}
+
+.rss-subscribe-help__body {
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.55rem;
+  border-left: 2px solid #00bfff;
+  background: rgba(0, 191, 255, 0.045);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+
+.rss-subscribe-help__url {
+  display: block;
+  margin: 0.2rem 0 0 0.85rem;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  word-break: break-all;
 }
 
 html[class*="light"] .rss-subscribe-panel:hover,
@@ -72,6 +108,11 @@ html[class*="light"] .rss-subscribe-panel:focus-within {
 html[class*="light"] .rss-subscribe__confirm:hover {
   border-color: #0055a0 !important;
   color: #0055a0 !important;
+}
+
+html[class*="light"] .rss-subscribe-help__body {
+  border-left-color: #0055a0;
+  background: rgba(0, 85, 160, 0.045);
 }
 
 /* Terminal cursor blink */

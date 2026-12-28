@@ -116,7 +116,7 @@ const RssSubscribe: React.FC<RssSubscribeProps> = ({ compact = false }) => {
       aria-label="Subscribe to the blog RSS feed"
       className="rss-subscribe-panel"
       style={{
-        margin: "1.25rem 0",
+        margin: "1rem 0",
         border: `1px solid ${c.border}`,
         borderLeft: `3px solid ${c.green}`,
         borderRadius: "3px",
@@ -130,7 +130,7 @@ const RssSubscribe: React.FC<RssSubscribeProps> = ({ compact = false }) => {
           display: "flex",
           alignItems: "center",
           gap: "0.45rem",
-          padding: "0.45rem 0.7rem",
+          padding: "0.38rem 0.65rem",
           background: c.titleBar,
           borderBottom: `1px solid ${c.border}`,
           color: c.dim,
@@ -145,29 +145,29 @@ const RssSubscribe: React.FC<RssSubscribeProps> = ({ compact = false }) => {
         <span style={{ color: c.cyan }}>~/blogs/feed.xml</span>
         <span style={{ marginLeft: "auto", color: c.green, fontSize: "0.62rem" }}>RSS · READY</span>
       </div>
-      <div style={{ padding: "0.85rem 1rem 0.8rem" }}>
-        <div style={{ display: "flex", gap: "0.75rem", alignItems: "flex-start" }}>
+      <div style={{ padding: "0.65rem 0.85rem 0.6rem" }}>
+        <div style={{ display: "flex", gap: "0.65rem", alignItems: "flex-start" }}>
           <div
             aria-hidden="true"
-            style={{ display: "grid", placeItems: "center", width: 34, height: 34, flex: "0 0 34px", border: `1px solid ${c.green}`, borderRadius: "2px", color: c.green, background: c.tagBg }}
+            style={{ display: "grid", placeItems: "center", width: 30, height: 30, flex: "0 0 30px", border: `1px solid ${c.green}`, borderRadius: "2px", color: c.green, background: c.tagBg }}
           >
-            <FiRss size={17} />
+            <FiRss size={15} />
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div style={{ color: c.green, fontSize: "0.82rem", fontWeight: 700 }}>Follow new posts</div>
-            <p style={{ color: c.text, fontSize: "0.72rem", lineHeight: 1.55, margin: "0.2rem 0 0" }}>
+            <p style={{ color: c.text, fontSize: "0.68rem", lineHeight: 1.45, margin: "0.15rem 0 0" }}>
               Delivered to your reader. No inbox, no algorithm.
             </p>
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.55rem", marginTop: "0.8rem" }}>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.45rem", marginTop: "0.6rem" }}>
           <a
             className="rss-subscribe__primary"
             href="/feed.xml"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", color: c.bg, background: c.green, border: `1px solid ${c.green}`, borderRadius: "2px", padding: "0.42rem 0.65rem", textDecoration: "none", fontSize: "0.7rem", fontWeight: 700 }}
+            style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", color: c.bg, background: c.green, border: `1px solid ${c.green}`, borderRadius: "2px", padding: "0.34rem 0.55rem", textDecoration: "none", fontSize: "0.68rem", fontWeight: 700 }}
           >
             <FiRss size={13} aria-hidden="true" /> Add to reader <span aria-hidden="true">↗</span>
           </a>
@@ -176,21 +176,22 @@ const RssSubscribe: React.FC<RssSubscribeProps> = ({ compact = false }) => {
             type="button"
             onClick={togglePreference}
             aria-expanded="true"
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", border: `1px solid ${c.border}`, borderRadius: "2px", padding: "0.42rem 0.55rem", background: "transparent", color: c.dim, cursor: "pointer", fontFamily: "inherit", fontSize: "0.68rem" }}
+            style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", border: `1px solid ${c.border}`, borderRadius: "2px", padding: "0.34rem 0.5rem", background: "transparent", color: c.dim, cursor: "pointer", fontFamily: "inherit", fontSize: "0.66rem" }}
           >
             <FiCheck size={12} aria-hidden="true" /> Already subscribed? Hide this
           </button>
         </div>
 
-        <details className="rss-subscribe-help" style={{ marginTop: "0.65rem", color: c.dim, fontSize: "0.68rem" }}>
-          <summary style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", color: c.cyan, cursor: "pointer", padding: "0.15rem 0" }}>
+        <details className="rss-subscribe-help" style={{ marginTop: "0.5rem", color: c.dim, fontSize: "0.66rem" }}>
+          <summary style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", color: c.cyan, cursor: "pointer", padding: "0.1rem 0" }}>
             <span aria-hidden="true" className="rss-subscribe-help__marker" />
-            Reader setup
+            reader --help
           </summary>
-          <p style={{ color: c.text, lineHeight: 1.6, margin: "0.3rem 0 0", overflowWrap: "anywhere" }}>
-            Choose <strong style={{ color: c.textBright }}>Add feed</strong> in your reader and paste{" "}
-            <a href="https://sushritpasupuleti.github.io/feed.xml" style={{ color: c.cyan, textDecoration: "underline", textDecorationStyle: "dashed" }}>https://sushritpasupuleti.github.io/feed.xml</a>.
-          </p>
+          <div className="rss-subscribe-help__body" style={{ color: c.text }}>
+            <span style={{ color: c.green, marginRight: "0.4rem" }}>$</span>
+            <span>add this URL in your reader:</span>
+            <a className="rss-subscribe-help__url" href="https://sushritpasupuleti.github.io/feed.xml" style={{ color: c.cyan }}>https://sushritpasupuleti.github.io/feed.xml</a>
+          </div>
         </details>
       </div>
     </section>
