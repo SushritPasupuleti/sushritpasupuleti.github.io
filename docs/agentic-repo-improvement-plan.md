@@ -13,7 +13,7 @@ This plan was based on the repository as inspected on 2026-12-29. Implementation
 | 1. Source map and guardrails | Complete | `AGENTS.md`, `README.md`, and four focused review skills now route agents to source and away from generated output. |
 | 2. Complete résumé source ownership | Complete | Website sections and `resume/generate.js` use `web/src/data/portfolio-content.json`; generator validation and read-only `--check` are in place; `.tex` and PDF were regenerated. |
 | 3. Parity and quality checks | Complete | `make check-repo` checks required Pages files/references, résumé parity, and base-token contrast; static export completed. |
-| 4. Maintenance and publishing | In progress | Existing maintenance/publish skills use the new checks; final reviewed commit and remote publication are pending. |
+| 4. Maintenance and publishing | Complete | The maintenance/publish skills use the new checks; source and matching generated artifacts were committed and pushed to `origin/master`. |
 
 ## Current state
 
