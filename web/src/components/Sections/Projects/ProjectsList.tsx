@@ -59,7 +59,7 @@ const Project = (props: any) => {
 			)}
 			<Tags skills={p.tags} />
 			<div style={{ marginTop: "0.5rem" }}>
-				<TuiTree c={c} items={p.keywords.map((kw: string) => kw)} />
+				<TuiTree c={c} items={(p.resumeHighlights || p.keywords).map((kw: string) => kw)} />
 			</div>
 			{p.images && p.images.length > 0 && (
 				<div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.75rem" }}>

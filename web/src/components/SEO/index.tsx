@@ -1,15 +1,18 @@
 import { NextSeo } from 'next-seo';
+import portfolioContent from '../../data/portfolio-content.json';
+
+const description = portfolioContent.profile.resume.text;
 
 const HomeSEO = () => (
 	<>
 		<NextSeo
 			title="Sushrit Pasupuleti - Resume"
-			description={"Hey there, it's Sushrit, a technical and business focused solo-entrepreneur who has been building, managing and scaling products for 7 years now. I’m quick to learn, adapt, innovate, and get scrappy when needed to ensure the product and I evolve as we should."}
+			description={description}
 			canonical="https://sushritpasupuleti.github.io/#"
 			openGraph={{
 				url: 'https://sushritpasupuleti.github.io/#',
 				title: 'Sushrit Pasupuleti - Resume',
-				description: "Hey there, it's Sushrit, a technical and business focused solo-entrepreneur who has been building, managing and scaling products for 7 years now. I’m quick to learn, adapt, innovate, and get scrappy when needed to ensure the product and I evolve as we should.",
+				description,
 				images: [
 					{
 						url: '/assets/hero-2.jpg',

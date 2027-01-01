@@ -28,9 +28,10 @@ function validateData(data) {
 	if (!contact || !resume) throw new Error('Portfolio content validation failed: profile.contact and profile.resume are required.');
 	for (const key of ['name', 'location', 'portfolio', 'linkedin', 'github', 'phone']) requireText(contact[key], `profile.contact.${key}`);
 	requireTextArray(contact.emails, 'profile.contact.emails');
-	for (const key of ['headline', 'text', 'closing', 'currentProject']) requireText(resume[key], `profile.resume.${key}`);
+	for (const key of ['headline', 'text', 'closing', 'recognition']) requireText(resume[key], `profile.resume.${key}`);
 	requireTextArray(resume.achievements, 'profile.resume.achievements');
 	requireTextArray(resume.skillsSummary, 'profile.resume.skillsSummary');
+	if (resume.technicalSkills !== undefined) requireTextArray(resume.technicalSkills, 'profile.resume.technicalSkills');
 	if (!Array.isArray(education) || education.length === 0) throw new Error('Portfolio content validation failed: profile.education must contain at least one entry.');
 	for (const [index, entry] of education.entries()) {
 		for (const key of ['institution', 'location', 'degree', 'dates']) requireText(entry[key], `profile.education[${index}].${key}`);
@@ -139,8 +140,8 @@ function genPreamble() {
 \\renewcommand\\labelitemii{$\\vcenter{\\hbox{\\tiny$\\bullet$}}$}
 \\renewcommand{\\ULdepth}{2pt}
 
-\\newcommand{\\resumeItem}[1]{\\item\\large{#1}}
-\\newcommand{\\resumeItemListStart}{\\begin{itemize}[rightmargin=0.11in]}
+\\newcommand{\\resumeItem}[1]{\\item\\normalsize{#1}}
+\\newcommand{\\resumeItemListStart}{\\begin{itemize}[rightmargin=0.11in, itemsep=2pt, topsep=4pt, parsep=0pt]}
 \\newcommand{\\resumeItemListEnd}{\\end{itemize}}
 
 \\newcommand{\\resumeSectionType}[3]{
@@ -177,7 +178,7 @@ function genPreamble() {
 }
 
 \\newcommand{\\resumeHeadingListStart}{
-  \\begin{itemize}[leftmargin=0.15in, label={}]
+  \\begin{itemize}[leftmargin=0.15in, label={}, itemsep=2pt, topsep=4pt, parsep=0pt]
 }
 \\newcommand{\\resumeHeadingListEnd}{\\end{itemize}}`;
 }
@@ -200,12 +201,18 @@ function genContact() {
 
 function genSummary() {
 	const s = DATA.profile.resume;
+	if (s.compactSummary) {
+		return `
+%-----------SUMMARY--------------------------
+\\section{\\LARGE{${esc(s.headline)}}}
+\\normalsize{${esc(s.text)}\\par\\vspace{0.4em}${esc(s.recognition)}}`;
+	}
 	const achievements = s.achievements.map(a => `  \\item ${esc(a)}`).join('\n');
 	const skills = s.skillsSummary.map(sk => `  \\item ${esc(sk)}`).join('\n');
 	return `
 %-----------SUMMARY--------------------------
 \\section{\\LARGE{${esc(s.headline)}}}
-\\large{
+\\normalsize{
 
 \\vspace{0.5em}
 
@@ -232,20 +239,24 @@ ${esc(s.closing)}
 
 \\vspace{1em}
 
-\\large{
-${esc(s.currentProject)}
+\\normalsize{
+${esc(s.recognition)}
 }`;
 }
 
 function genSkills() {
 
 	const rows = [];
-	for (const section of DATA.skills.resumeSections) {
-		const source = section.source === 'tools' ? DATA.tools : DATA.skills;
-		const arr = source[section.key];
-		const label = section.label;
-		const items = arr.filter(s => s && s !== 'And More...').map(s => esc(String(s))).join(', ');
-		rows.push(`    \\resumeSectionType{${esc(label)}}{:}{${items}}`);
+	if (Array.isArray(DATA.profile.resume.technicalSkills) && DATA.profile.resume.technicalSkills.length) {
+		for (const skill of DATA.profile.resume.technicalSkills) rows.push(`    \\item\\normalsize{${esc(skill)}}`);
+	} else {
+		for (const section of DATA.skills.resumeSections) {
+			const source = section.source === 'tools' ? DATA.tools : DATA.skills;
+			const arr = source[section.key];
+			const label = section.label;
+			const items = arr.filter(s => s && s !== 'And More...').map(s => esc(String(s))).join(', ');
+			rows.push(`    \\resumeSectionType{${esc(label)}}{:}{${items}}`);
+		}
 	}
 
 	return `
@@ -274,11 +285,13 @@ function genExperience(data) {
 		const headings = group.entries.map(entry => {
 			const loc = entry.location ? esc(entry.location) : '';
 			const dateRange = `${esc(entry.start)} -- ${esc(entry.end)}`;
-			let block = `  \\resumeQuadHeading{${esc(entry.position)}}{${dateRange}}\n`;
+			let block = entry.resumePageBreakBefore ? '\\newpage\n' : '';
+			block += `  \\resumeQuadHeading{${esc(entry.position)}}{${dateRange}}\n`;
 			block += `  {${esc(entry.organization)}}{${loc}}`;
-			if (entry.keywords && entry.keywords.length) {
+			const highlights = entry.resumeHighlights || entry.keywords;
+			if (highlights && highlights.length) {
 				block += '\n    \\resumeItemListStart{}';
-				for (const kw of entry.keywords) {
+				for (const kw of highlights) {
 					block += `\n      \\resumeItem{${esc(kw)}}`;
 				}
 				block += '\n    \\resumeItemListEnd{}';
@@ -301,16 +314,21 @@ function genEducation() {
     {${esc(ed.degree)}}{${ed.dates}}
   \\resumeHeadingListEnd{}`;
 	}).join('\n  ');
+	const certificates = DATA.certificates.map(cert => `
+  \\resumeHeadingListStart{}
+    \\resumeItem{${esc(cert.title)} — ${esc(cert.description)}}
+  \\resumeHeadingListEnd{}`).join('');
 
 	return `
 %-----------EDUCATION-------------------------
-\\section{\\LARGE{${esc(DATA.resumeLabels.education)}}}
-  ${blocks}`;
+\\section{\\LARGE{${esc(`${DATA.resumeLabels.education} & Certifications`)}}}
+  ${blocks}${certificates}`;
 }
 
 function genProjects(data) {
+	const resumeProjects = data.filter(proj => proj.includeInResume !== false);
 
-	const blocks = data.map(proj => {
+	const blocks = resumeProjects.map(proj => {
 		const name = esc(proj.product);
 		const nameLatex = proj.link
 			? `\\href{${proj.link}}{\\uline{${name}}}`
@@ -320,50 +338,32 @@ function genProjects(data) {
 		const tags = (proj.tags || []).map(t => esc(String(t))).join(', ');
 
 		let items = '';
-		if (desc) items += `\n\t\t\\large{${desc}}`;
-		if (tags) items += `\n\t\t\\resumeItem{Stack: \\textbf{${tags}}}`;
-		if (proj.keywords) {
-			for (const kw of proj.keywords) {
+		if (desc && !proj.resumeHighlights) items += `\n\t\t\\large{${desc}}`;
+		if (tags && !proj.resumeHighlights) items += `\n\t\t\\resumeItem{Stack: \\textbf{${tags}}}`;
+		const highlights = proj.resumeHighlights || proj.keywords;
+		if (highlights) {
+			for (const kw of highlights) {
 				items += `\n\t\t\\resumeItem{${esc(kw)}}`;
 			}
 		}
 
-		return `  \\resumeHeadingListStart{}
+		return `${proj.resumePageBreakBefore ? '\\clearpage\n' : ''}  \\resumeHeadingListStart{}
   \\resumeQuadHeading{${nameLatex}}{${dateRange}}
   {${esc(proj.position)}}{}
       \\resumeItemListStart{}${items}
       \\resumeItemListEnd{}
-  \\resumeHeadingListEnd{}`;
+	  \\resumeHeadingListEnd{}`;
 	}).join('\n\n');
 
 	return `
 %-----------PROJECTS--------------------------
+\\clearpage
 \\section{\\LARGE{${esc(DATA.resumeLabels.projects)}}}
 ${blocks}`;
 }
 
-function genCertifications(data) {
-
-	const items = data.map(cert => {
-		const name = esc(cert.title);
-		const desc = esc(cert.description);
-		const link = cert.originalUrl || cert.url || '';
-		if (link) {
-			return `    \\resumeItem{\\href{${link}}{\\uline{${name}}} - ${desc}}`;
-		}
-		return `    \\resumeItem{\\textbf{${name}} - ${desc}}`;
-	}).join('\n');
-
-	return `
-%----------------CERTIFICATIONS--------------
-\\section{\\LARGE{${esc(DATA.resumeLabels.certifications)}}}
-  \\large{${esc(DATA.certificatesSection.introduction)}}
-  \\resumeItemListStart{}
-${items}
-  \\resumeItemListEnd{}`;
-}
-
 function genAccomplishments(data) {
+	if (!Array.isArray(data) || data.length === 0) return '';
 
 	const items = data.map(item => `\\resumeItem{${esc(item)}}`).join('\n');
 
@@ -391,9 +391,8 @@ function main() {
 		genSkills(),
 		genExperience(DATA.workExperience),
 		genEducation(),
-		genProjects(DATA.projects),
-		genCertifications(DATA.certificates),
-		genAccomplishments(DATA.extra),
+		DATA.profile.resume.includeProjects === false ? '' : genProjects(DATA.projects),
+		genAccomplishments(DATA.profile.resume.accomplishments ?? DATA.extra),
 		'\n\n\\end{document}\n',
 	];
 

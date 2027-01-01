@@ -11,6 +11,7 @@ import TerminalLine from "../TerminalLine";
 import TuiBlockquote from "../TuiBlockquote";
 import TuiTree from "../TuiTree";
 import TuiBox from "../TuiBox";
+import portfolioContent from "../../data/portfolio-content.json";
 
 const socialLinks = [
   { href: "https://github.com/SushritPasupuleti", icon: BsGithub, label: "GitHub" },
@@ -22,6 +23,7 @@ const socialLinks = [
 
 const Hero = () => {
   const { c, isDark } = useTerminalTheme();
+  const { contact, resume } = portfolioContent.profile;
 
   return (
     <div>
@@ -36,7 +38,7 @@ const Hero = () => {
           fontFamily: mono,
           lineHeight: 1.3,
         }}>
-          Sushrit Pasupuleti
+          {contact.name}
           <span style={{
             fontSize: "0.65rem",
             fontWeight: 400,
@@ -48,56 +50,36 @@ const Hero = () => {
           }}>● ONLINE</span>
         </h1>
         <p style={{ color: c.muted, fontSize: "0.85rem", fontFamily: mono, margin: "0.25rem 0" }}>
-          Senior Manager at Lyric | Entrepreneur | TEDx Speaker | Blogger
+          {resume.headline}
         </p>
         <TerminalLine variant="close" color={c.dim} />
       </div>
 
       {/* Bio */}
       <TuiBlockquote color={c.text} borderColor={c.green} dimColor={c.dim}>
-        A technical and business-focused solo entrepreneur with 7+ years of
-        experience building, managing, and scaling products. Quick to learn,
-        adapt, and innovate to ensure product success.
+        {resume.text}
       </TuiBlockquote>
 
       {/* Key Achievements */}
-      <TuiBox c={c} title="Key Achievements" badge="4 entries" badgeColor={c.green}>
-        <TuiTree c={c} items={[
-          <>Shipped 4+ enterprise-grade apps and websites with limited resources.</>,
-          <>Built and scaled <strong style={{ color: c.textBright }}>skillShack();</strong>, a global hub for programmers, reaching users in 130+ countries.</>,
-          <>Part of the Microsoft for Startups Programme.</>,
-          <>Frequent speaker at webinars and seminars, including a TedX talk at age 17.</>,
-        ]} />
+      <TuiBox c={c} title="Key Achievements" badge={`${resume.achievements.length} entries`} badgeColor={c.green}>
+        <TuiTree c={c} items={resume.achievements} />
       </TuiBox>
 
       {/* Skills and Experience */}
-      <TuiBox c={c} title="Skills & Experience" badge="3 categories" badgeColor={c.cyan}>
-        <TuiTree c={c} items={[
-          <>Product development, software engineering, DevOps, machine learning, data analysis, big data, system design.</>,
-          <>User research, onboarding, feedback incorporation, agile development, digital publishing, writing, video production.</>,
-          <>Graphic design, sales, marketing, webinars, motivational speaking.</>,
-        ]} />
+      <TuiBox c={c} title="Skills & Experience" badge={`${resume.skillsSummary.length} categories`} badgeColor={c.cyan}>
+        <TuiTree c={c} items={resume.skillsSummary} />
       </TuiBox>
 
       <p style={{ color: c.text, fontFamily: mono, fontSize: "0.85rem", lineHeight: 1.8, margin: "1rem 0" }}>
-        I regularly participate in webinars to educate and motivate peers
-        about starting their software journeys and entrepreneurship, while
-        continuously upskilling in software development and product management.
+        {resume.closing}
       </p>
 
       <div style={{ borderTop: `1px dashed ${c.border}`, margin: "1.25rem 0" }} />
 
-      {/* Startup */}
-      <TuiBox c={c} title="Current Venture" badge="ACTIVE" badgeColor={c.green}>
+      {/* Selected recognition */}
+      <TuiBox c={c} title="Selected Recognition" badge="PROFILE" badgeColor={c.green}>
         <p style={{ color: c.text, fontFamily: mono, fontSize: "0.85rem", lineHeight: 1.8, margin: "0 0 0.5rem 0" }}>
-          Currently building my startup{" "}
-          <a href="https://www.skillshack.dev/" rel="noopener noreferrer" target="_blank"
-            style={{ color: c.cyan, textDecoration: "underline", textDecorationStyle: "dashed" }}>
-            {"skillShack(⚡);"}
-          </a>
-        </p>
-        <p style={{ color: c.muted, fontFamily: mono, fontSize: "0.8rem", lineHeight: 1.8, margin: 0 }}>
-          skillShack(⚡); is a community for software professionals looking to share the projects they are working on and get feedback. From side projects to startups!
+          {resume.recognition}
         </p>
       </TuiBox>
 
@@ -130,11 +112,7 @@ const Hero = () => {
             <span style={{ color: c.dim }}>export </span>
             <span style={{ color: c.green }}>ROLE</span>
             <span style={{ color: c.muted }}>=</span>
-            <span style={{ color: c.textBright }}>&quot;Founder @ </span>
-            <a href="https://www.skillshack.dev/" style={{ color: c.cyan, textDecoration: "underline", textDecorationStyle: "dashed" }}>
-              Braggi Solutions
-            </a>
-            <span style={{ color: c.textBright }}>&quot;</span>
+            <span style={{ color: c.textBright }}>&quot;{resume.headline}&quot;</span>
           </div>
         </div>
       </TuiBox>

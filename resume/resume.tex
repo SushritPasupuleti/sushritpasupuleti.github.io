@@ -43,8 +43,8 @@
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \renewcommand{\ULdepth}{2pt}
 
-\newcommand{\resumeItem}[1]{\item\large{#1}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[rightmargin=0.11in]}
+\newcommand{\resumeItem}[1]{\item\normalsize{#1}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[rightmargin=0.11in, itemsep=2pt, topsep=4pt, parsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}}
 
 \newcommand{\resumeSectionType}[3]{
@@ -81,7 +81,7 @@
 }
 
 \newcommand{\resumeHeadingListStart}{
-  \begin{itemize}[leftmargin=0.15in, label={}]
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=2pt, topsep=4pt, parsep=0pt]
 }
 \newcommand{\resumeHeadingListEnd}{\end{itemize}}
 
@@ -102,65 +102,68 @@
 \end{tabular*}
 
 %-----------SUMMARY--------------------------
-\section{\LARGE{Senior Manager at Lyric | Entrepreneur | TEDx Speaker | Blogger}}
-\large{
+\section{\LARGE{Technology \& Product Leader | AI-DLC | Healthcare Payment Integrity}}
+\normalsize{
 
 \vspace{0.5em}
 
-A technical and business-focused solo entrepreneur with 7+ years of experience building, managing, and scaling products. Quick to learn, adapt, and innovate to ensure product success.
+Technically hands-on engineering and product leader who turns complex business domains into production systems and measurable business workflows. Experience spans healthcare payment integrity, clinical policy, claims rules, election operations, and developer platforms. Leads teams and applies disciplined AI development lifecycle practices across specifications, AI-assisted engineering, evaluation, governance, human review, and production observability.
 
 \vspace{0.5em}
 
 \textbf{Key Achievements:}
 \begin{itemize}[leftmargin=0.15in]
-  \item Shipped 4+ enterprise-grade apps and websites with limited resources.
-  \item Built and scaled skillShack();, a global hub for programmers, reaching users in 130+ countries.
-  \item Part of the Microsoft for Startups Programme.
-  \item Frequent speaker at webinars and seminars, including a TedX talk at age 17.
+  \item Lead approximately 14 direct reports across AI and machine learning product delivery at Lyric.
+  \item Built healthcare payment integrity systems spanning rules, clinical policy, chart audit, and disability prediction, with reported impact in the millions of dollars.
+  \item Designed a real-time rules platform tested against tens of millions of claims and created clinical concept-to-code workflows with human review.
+  \item Built founder-led products including a developer community reaching users in more than 130 countries.
 \end{itemize}
 
 \vspace{0.5em}
 
 \textbf{Skills and Experience:}
 \begin{itemize}[leftmargin=0.15in]
-  \item Product development, software engineering, DevOps, machine learning, data analysis, big data, system design.
-  \item User research, onboarding, feedback incorporation, agile development, digital publishing, writing, video production.
-  \item Graphic design, sales, marketing, webinars, motivational speaking.
+  \item Engineering leadership, technical strategy, architecture, product delivery, and complex-domain adoption.
+  \item AI-DLC, agentic systems, AI/ML engineering, model evaluation, governance, security, and human-in-the-loop workflows.
+  \item Executive and customer communication, RFPs, customer-facing demos, hiring, mentoring, and platform modernization.
 \end{itemize}
 
 \vspace{0.5em}
 
-I regularly participate in webinars to educate and motivate peers about starting their software journeys and entrepreneurship, while continuously upskilling in software development and product management.
+I partner with engineering, product, clinical, policy, and customer teams to turn complex workflows into explainable, governed, and production-ready systems.
 }
 
 \vspace{1em}
 
-\large{
-Currently building my startup skillShack();, which is a community for software professionals looking to share the projects they are working on and get feedback. From side projects to startups!
+\normalsize{
+Selected recognition: Microsoft for Startups alumnus; TEDx speaker; co-presenter at GDG DevFest Hyderabad 2026 on explainable and governed AI in healthcare.
 }
 
 %--------------SKILLS------------------------
 \section{\LARGE{Technical Skills}}
   \resumeHeadingListStart{}
-    \resumeSectionType{Frontend}{:}{ReactJS, NextJs, React Native, React Native Web, React Native Expo, Flutter, GatsbyJS, AngularJS, materialize-css, Bootstrap, tailwindcss, jinja2, HTMX, AlpineJS, HTML, CSS, SASS, JavaScript, TypeScript, Dart}
-    \resumeSectionType{Backend}{:}{Axum, ExpressJS, FastAPI, Chi, ASP.NET Core, Django, Flask, Fiber, Gin, Sanic, NodeJS, Rust, JavaScript, TypeScript, Dart, Go}
-    \resumeSectionType{Databases}{:}{PostgreSQL, MySQL, SQLite, MongoDB, Redis, Neo4J, Firebase (Firestore), Sequelize, Mongoose, Prisma, Entity Framework, SQLAlchemy, sqlx, Drizzle ORM, DjangoORM, Gorm, Kysley}
-    \resumeSectionType{ML/AI/Data-Science}{:}{Pytorch, Langchain, Keras, Apache Spark, Apache Airflow, TensorFlow, TensorFlowJS, TFLearn, scikit-learn, Pandas, Numpy, Matplotlib, d3js, dbt, Apache Airflow}
-    \resumeSectionType{DevOps}{:}{AWS (EC2, RDS, S3, ELB, Amplify, Fargate, Lambda, SQS, ECS), Azure App (Service, Functions, Docker Functions, Database), Terraform, AWS CDK, Docker, Kubernetes, Netlify, Vercel, GitHub Actions, Self Hosting via Proxmox (LXCs and Docker)}
-    \resumeSectionType{Testing}{:}{Jest, supertest, cypress, playwright, XUnit}
-    \resumeSectionType{Project-Management}{:}{Jira, Confluence, Asana, Slack w/ Webhooks, GSuite, Office 365, GitHub Actions}
-    \resumeSectionType{Misc}{:}{WebSockets, WebRTC, gRPC, ActivityPub, Socket.IO, SignalR, material-ui, react-native-paper, React NativeBase, RNUILib, React-Redux, Redux-Form, Formik, React Hook Form, Redux Toolkit, React-Query, React-Router, PassportJS, OAuth, Adaptive Cards, GraphQL, Hasura, Apollo, Mongoose, Chart.js, ApexCharts.js, Sequelize, Gorm, turborepo, nx, react-admin, Google Analytics, Webhooks, OpenAI API, Puppeteer, Arduino}
-    \resumeSectionType{Tools}{:}{NixOS, Neovim, tmux, lazygit, ranger, proxmox, pgAdmin, Postman, fish, kitty}
+    \item\normalsize{AI-DLC \& AI: agentic systems, RAG, LLM evaluation and guardrails, MLOps, PyTorch, MedGemma, Spark/Databricks, MLflow.}
+    \item\normalsize{Architecture: Go, Python, Rust, TypeScript, Kafka, PostgreSQL/pgvector, rules engines, distributed and multi-tenant systems.}
+    \item\normalsize{Cloud \& operations: Azure, AWS, Kubernetes, Docker, Terraform, CI/CD, observability, security and compliance.}
+    \item\normalsize{Leadership: technical strategy, portfolio planning, estimation, executive communication, hiring, mentoring, RFPs, customer demos, ADRs.}
   \resumeHeadingListEnd{}
 
 %-----------EXPERIENCE-----------------------
 \section{\LARGE{Experience}}
 \resumeHeadingListStart{}
-  \resumeQuadHeading{Senior Manager}{Dec 2025 -- Present}
+  \resumeQuadHeading{Senior Manager, Engineering}{Dec 2025 -- Present}
   {Lyric}{Hyderabad, Telangana, India (Hybrid)}
     \resumeItemListStart{}
-      \resumeItem{Helped build Lyric’s AI-Assisted Chart Audit to surface evidence and support expert review of healthcare payment recommendations.}
-      \resumeItem{Designed for production with grounded recommendations, citations, evaluations, observability, and explicit points for human review.}
+      \resumeItem{Lead approximately 14 direct reports across AI and ML engineering. Set weekly plans and reviews, SMART goals, performance evidence, and recurring one-on-ones; develop engineers from junior and early-senior levels into senior and staff-level contributors.}
+      \resumeItem{Run AI-DLC from specifications through coding agents, agent-generated tests and deployment configuration, human review, and production observability. Bootstrapped about three-quarters of the Chart Upload Portal UI from specs and design documents, saving an estimated 40 person-hours; built a Compliance Audit screen prototype in about 45 minutes.}
+      \resumeItem{Lead Chart Audit AI, providing agentic Q\&A, summarization, and audit-agent workflows that surface evidence for human auditors. Extend the Rules Engine and code generation platform into Lyric edits with clinician- and AI-reviewed generated rules.}
+      \resumeItem{Productionized multi-tenant Disability Prediction for Medicare coverage checks across a population of hundreds of thousands. Weekly Databricks medallion runs use Unity Catalog and MLflow across development, staging, and production; reduced runtime from about two hours to 10–15 minutes.}
+      \resumeItem{Reported identified overpayments in the millions of dollars, including several million accrued since early 2026. Built an LLM-assisted criteria-mining pipeline using MedGemma with a judge model; designed three spend-based scoring strategies with COB stakeholders, with historical validation identifying roughly four in ten vendor-confirmed members.}
+      \resumeItem{Built Compliance Audit sampling scores and an agentic pipeline that structures free-text audit notes for pattern mining. Took the public-facing Chart Upload Portal through security and compliance review to production handoff.}
+      \resumeItem{Established AI usage guidance for cost, compliance, model choice, context management, verification, and over-reliance, drawing on OWASP AI risks and IBM privacy tooling, model cards, MLOps, and human-feedback loops.}
+      \resumeItem{Set a multi-agent roadmap for claim selection, coding validation, clinical review, COB checks, and recommendations, targeting productivity gains of about one quarter.}
+      \resumeItem{Coordinate platform-wide modernization as technical SME, building on an earlier module modernization delivered under my leadership. Lead customer-facing demos for product sales and new capabilities, contribute to RFPs, and author ADRs.}
+      \resumeItem{Onboarded and mentor six AI interns; lead hiring panels and grow early-career engineers into independent owners.}
     \resumeItemListEnd{}
 \resumeHeadingListEnd{}
 
@@ -168,232 +171,164 @@ Currently building my startup skillShack();, which is a community for software p
   \resumeQuadHeading{Technical Solutions Manager}{May 2025 -- Dec 2025}
   {ClaimShark}{Telangana, India}
     \resumeItemListStart{}
-      \resumeItem{Designed scalable systems in Go, Rust, and Python.}
-      \resumeItem{Oversaw full-stack development and architecture for enterprise applications.}
-      \resumeItem{Worked with engineering and business teams to deliver technical solutions.}
+      \resumeItem{Transitioned from architecture into Technical Solutions Manager during May–June 2025, taking ownership of portfolio planning, estimation, stakeholder alignment, and delivery.}
+      \resumeItem{Ran weekly AI reviews for senior leadership covering portfolio priorities, blockers, and Rules Engine progress. Estimated project stages using six effective hours per day, decomposed the Rules Engine into components, and folded Policy Accelerator into its configuration and concept-ideation module to remove overlap.}
+      \resumeItem{Prepared for Lyric’s visit across SDLC, code quality and testing, architecture documentation, and CI/CD; presented the Rules Engine with a comparison against competing engines.}
+      \resumeItem{Moved the Provider Chart Upload Portal from static UI replication through API integration to cloud deployment. Ran PoCs for an Orkes workflow engine and a feature-flag screen.}
+      \resumeItem{Authored a tech-debt strategy using a debt-versus-business-impact matrix and set up a weekly architecture forum to reduce silos and integrate new hires into cross-team work.}
+      \resumeItem{Led a separate team of nine engineers outside my direct-report organization to fully modernize one module in six months with end-to-end AI-DLC practices, delivering in record time. This became groundwork for later platform-wide modernization that I coordinate as technical SME.}
+      \resumeItem{Led customer-facing demos for product sales and new capabilities, contributed technical content to RFPs and security/AI questionnaires, authored ADRs, and developed engineers into independent owners.}
     \resumeItemListEnd{}
+\newpage
   \resumeQuadHeading{Senior Principal Architect - Technical}{Apr 2024 -- Jun 2025}
   {ClaimShark}{Hyderabad, Telangana, India (Hybrid)}
     \resumeItemListStart{}
-      \resumeItem{Designed and implemented AI/ML pipelines and full-stack applications using Go, Rust, Python, and Node.js.}
+      \resumeItem{Architected four healthcare payment integrity systems from zero to production or pre-production: a real-time Rules Engine, clinical-concept-to-code generation, Policy Accelerator, and Disability Prediction. Led AI/ML engineers, mentored close to 12 interns, and reported progress weekly to senior engineering and executive leadership.}
+      \resumeItem{Designed a general-purpose real-time Rules Engine with a Go API, embedded Python orchestration and worker pool, Kafka ingestion, PostgreSQL output and aggregation stores, and Docker/Kubernetes infrastructure. Python rules call models, bots, and large lookups; the engine supports pend, pause, and pay outcomes, claim versioning, and data-mapping plugins.}
+      \resumeItem{Reworked ingest to process tens of millions of claims across 14 months of payer data, roughly ten times the prior largest stress test, and added Kafka-based ingestion for real-time use.}
+      \resumeItem{Designed clinical concept-to-code generation using embedding retrieval, a pattern repository and classifier, and rule metadata. Generated Python rules go through clinical and AI review before production; concepts without a sufficiently similar pattern trigger new-pattern handling.}
+      \resumeItem{Built a savings-potential pipeline to prioritize concepts for translation; NCCN and NCD concepts surfaced potential savings in the hundreds of thousands of dollars.}
+      \resumeItem{Architected Policy Accelerator collection and cataloguing of CMS and payer policies with semantic search, RAG Q\&A, summarization, comparison, and extraction across Word, PDF, Excel, and PowerPoint, tying policy documents to concepts and executable rules.}
+      \resumeItem{Designed a heuristic-plus-ML Disability Prediction pipeline with COB stakeholders, including three spend-based scoring strategies. Historical validation identified roughly four in ten vendor-confirmed members; documented drift handling and per-customer training for payer-specific populations.}
+      \resumeItem{Kept code models self-hosted for compliance and IP considerations; benchmarked DeepSeek R1 against Codestral, which performed better in the evaluated code-accuracy and lookback workflows. Audited model licensing and provenance before adoption.}
+      \resumeItem{Supported intern and frontend hiring, onboarded engineers to secure AI infrastructure, contributed to customer RFPs and security/AI questionnaires, led product-sales and new-capability demos, and authored ADRs.}
     \resumeItemListEnd{}
 \resumeHeadingListEnd{}
 
 \resumeHeadingListStart{}
-  \resumeQuadHeading{Founding Engineer}{Feb 2021 -- Apr 2024}
+  \resumeQuadHeading{Founder \& Product/Engineering Lead}{Feb 2021 -- Apr 2024}
   {skillShack();}{Telangana, India}
     \resumeItemListStart{}
-      \resumeItem{Led product design and development, using user feedback to prioritize improvements.}
-      \resumeItem{Grew the community to users in more than 130 countries and joined the Microsoft for Startups program.}
+      \resumeItem{Founded the product and led strategy, research, design, and engineering from discovery through iterative releases.}
+      \resumeItem{Grew a global community of software professionals to users in more than 130 countries and joined Microsoft for Startups.}
+      \resumeItem{Used user studies, onboarding feedback, and Google Analytics behavior data to prioritize features and product fixes.}
+      \resumeItem{Led a multi-surface product across Next.js web, React Native mobile, an Express API, and a separate FastAPI inference service.}
+      \resumeItem{Built GitHub project showcases, an embedded Monaco editor, coding challenges, quizzes, tag-based discovery, and a reputation system to support professional learning and community participation.}
+      \resumeItem{Implemented a challenge-ranking inference endpoint to support personalized discovery.}
+      \resumeItem{Designed automated certificate and Open Graph image generation, Next.js SEO and JSON-LD metadata, and deployment across AWS and Azure with CI/CD and staging environments.}
     \resumeItemListEnd{}
 \resumeHeadingListEnd{}
 
 \resumeHeadingListStart{}
-  \resumeQuadHeading{Founding Engineer}{Jun 2014 -- Apr 2024}
+  \resumeQuadHeading{Founder \& Technical Lead}{Jun 2014 -- Apr 2024}
   {Braggi Solutions}{Greater Hyderabad Area}
     \resumeItemListStart{}
-      \resumeItem{Led cross-functional teams and worked with customers on requirements, roadmaps, releases, and ongoing support.}
-      \resumeItem{Built and scaled an election management platform to handle countrywide voter data and multiple national parties.}
-      \resumeItem{Built a booking platform for local shops and adapted it for hospital appointments based on user research.}
-      \resumeItem{Built and tested machine learning and natural language processing pipelines for Braggi’s chatbot platform and open-sourced a community version.}
+      \resumeItem{Founded and led client product engagements, translating customer requirements into product direction, roadmaps, releases, and ongoing support with cross-functional teams.}
+      \resumeItem{Owned product backlogs, release planning, deliverables, milestones, and user stories; assessed technical feasibility and represented customer needs to engineering teams.}
+      \resumeItem{Built durable client and stakeholder relationships, guided product decisions and delivery, and supported follow-on collaborations and renewals.}
+      \resumeItem{Led the evolution of MeeVote and Braggi Election Management System from election operations research through a countrywide, multi-party platform supporting data at hundreds-of-thousands-of-record scale.}
+      \resumeItem{Designed the EMS 2.0 multi-tenant architecture with data isolation, failover, and load balancing; led a web/mobile TypeScript monorepo with extensive shared code and AWS infrastructure-as-code delivery.}
+      \resumeItem{Identified and delivered adjacent products through user research, including a local-shop booking and queue product released in two weeks and adapted for hospital appointments.}
+      \resumeItem{Applied ML and data analysis to product requirements, quality checks, surveys, and feedback trends; built a cross-platform chatbot with ML/NLP pipelines and an open-source community edition.}
+      \resumeItem{Owned product reliability through maintenance and upgrades, and contributed to business development, marketing, and outreach for client and founder-led products.}
     \resumeItemListEnd{}
 \resumeHeadingListEnd{}
 
 %-----------EDUCATION-------------------------
-\section{\LARGE{Education}}
+\section{\LARGE{Education \& Certifications}}
   \resumeHeadingListStart{}
     \resumeQuadHeading{Sreyas Institute of Engineering and Technology}{Hyderabad, Telangana, India}
     {Bachelor of Computer Science}{2017 -- 2021}
   \resumeHeadingListEnd{}
   \resumeHeadingListStart{}
-    \resumeQuadHeading{DAV Public School}{Hyderabad, Telangana, India}
-    {XII Grade}{2015 -- 2017}
-  \resumeHeadingListEnd{}
-  \resumeHeadingListStart{}
-    \resumeQuadHeading{Bolton}{Hyderabad, Telangana, India}
-    {X Grade}{2015}
+    \resumeItem{Google Project Management Certificate — Coursera}
   \resumeHeadingListEnd{}
 
 %-----------PROJECTS--------------------------
+\clearpage
 \section{\LARGE{Projects}}
   \resumeHeadingListStart{}
   \resumeQuadHeading{\href{https://skillshack.dev/}{\uline{skillShack();}}}{Feb 2021 -- Apr 2024}
-  {Solo Founder \& Product}{}
+  {Founder \& Product/Engineering Lead}{}
       \resumeItemListStart{}
-		\large{skillShack(); is a community for software professionals looking to share the projects they are working on and get feedback. From side projects to startups! It is also a part of Microsoft for Startups}
-		\resumeItem{Stack: \textbf{ReactJS, React-Redux, Redux, TensorFlow, AWS, Azure, ExpressJS, NodeJS, GitHub, GitHub Actions, PostgreSQL, NextJS, Docker}}
-		\resumeItem{Scaled to users from over 130+ countries.}
-		\resumeItem{Handled user studies and user research.}
-		\resumeItem{Utilised Google Analytics to track user behaviour, and prioritise features and bug fixes.}
-		\resumeItem{Product Management}
-		\resumeItem{NextJS based SEO Optimized Website (included support for Open Graph Protocol and JSON+LD).}
-		\resumeItem{GitHub Integration for users to showcase their Open Source Projects along with Code.}
-		\resumeItem{Monaco Editor Integration (Same Editor serves as the base for Visual Studio Code).}
-		\resumeItem{Puppeteer Based Screenshot Pipeline for Generating Certificates and Open Graph Images.}
-		\resumeItem{React-Redux Integration for State Management.}
-		\resumeItem{AWS Deployment Using: (EC2, RDS, S3, ELB)}
-		\resumeItem{Azure Deployment Using: (App Service, Functions, Docker Functions, Database)}
-		\resumeItem{Fully managed GitHub Actions for Seamless CI/CD along with Staging Environments.}
-		\resumeItem{Dynamic code base to deploy to either AWS or Azure depending on Environment Configuration provided.}
+		\resumeItem{Founded and grew a professional learning and project-sharing community to users in more than 130 countries; selected for Microsoft for Startups. Led product strategy and engineering across Next.js web, React Native mobile, an Express API, and a separate FastAPI inference service.}
+		\resumeItem{Used user studies and Google Analytics behavior data to prioritize features, onboarding, and product fixes.}
+		\resumeItem{Shipped GitHub project showcases, an embedded Monaco editor, coding challenges, quizzes, tag-based discovery, a reputation system, and challenge-ranking inference to support community learning and personalized discovery.}
+		\resumeItem{Automated certificate and Open Graph image generation and led SEO, structured metadata, CI/CD, staging, and configurable AWS/Azure deployment.}
       \resumeItemListEnd{}
-  \resumeHeadingListEnd{}
+	  \resumeHeadingListEnd{}
 
   \resumeHeadingListStart{}
   \resumeQuadHeading{{\uline{Braggi Election Management System (2.0)}}}{Aug 2022 -- Apr 2024}
-  {Solo Founder \& Product}{}
+  {Founder \& Product/Engineering Lead}{}
       \resumeItemListStart{}
-		\large{Braggi Election Management System is built for those contesting in elections. It aims to help leaders better manage their party workers to ensure faster reach and acquisition of voters. Also since it's me, under the hood there's some fancy AI magic happening too! After undergoing a major rewrite and taking the learnings from the success of the previous iteration, this is now capable of handling Country-wide voter data as well as multiple national parties from a single platform.}
-		\resumeItem{Stack: \textbf{ReactJS, NextJS, React-Redux, Redux, ExpressJS, Expo, NodeJS, GitHub, GitHub Actions, PostgreSQL, Sequelize, Docker, TypeScript, AWS Lambda, AWS SQS, AWS S3, AWS RDS, AWS EC2, Terraform, Turborepo, Jira, Confluence}}
-		\resumeItem{Lead Developer}
-		\resumeItem{Handled user studies and user research.}
-		\resumeItem{Build new features and made bug fixes based on user feedback.}
-		\resumeItem{Product Management using Jira and Confluence}
-		\resumeItem{Currently handling a database with 300K+ rows}
-		\resumeItem{Fault tolerant and scalable architecture with Failover and Load Balancing}
-		\resumeItem{Multi-tenant architecture with Data Isolation}
-		\resumeItem{PERN (Postgres Express React NodeJS) Stack + React Native via Expo}
-		\resumeItem{AWS (EC2, SQS, Lambda, RDS), GitHub Actions for CI/CD}
-		\resumeItem{Full TypeScript Monorepo (via Turborepo) with 90\% code sharing between web and mobile platforms}
-		\resumeItem{Infrastructure as Code using Terraform}
+		\resumeItem{Partnered with election stakeholders on user research, product requirements, roadmap, and a major rebuild for countrywide voter data and multiple national parties.}
+		\resumeItem{Managed the product backlog and iterative releases with Jira and Confluence, using user feedback to prioritize features and fixes.}
+		\resumeItem{Designed a multi-tenant system with data isolation, failover, and load balancing for hundreds-of-thousands-of-record scale.}
+		\resumeItem{Led a TypeScript web/mobile monorepo with extensive code reuse, shared domain logic, and coordinated product delivery across both clients.}
+		\resumeItem{Delivered AWS event-driven services and Terraform-managed infrastructure, including SQS, Lambda, RDS, S3, and CI/CD workflows.}
+		\resumeItem{In a later modernization prototype, mapped complex election, polling, reporting, and scoped-access workflows into a modular API-first design using Go, Next.js, shared TypeScript contracts, and PostgreSQL.}
+		\resumeItem{Applied AI-DLC discipline to modernization work through sequenced, traceable work packages, source and contract-first changes, versioned migrations, synthetic-data tests, documented architecture, and explicit human acceptance gates.}
+		\resumeItem{Prototyped governed operational analytics: durable Go worker leases dispatch aggregate-only import-quality evaluations to a private FastAPI evaluator, while capacity candidates pass through time-aware calibration and holdout checks before any production promotion.}
       \resumeItemListEnd{}
-  \resumeHeadingListEnd{}
+	  \resumeHeadingListEnd{}
 
   \resumeHeadingListStart{}
   \resumeQuadHeading{{\uline{Stealth Project}}}{Aug 2023 -- Apr 2024}
-  {Solo Founder \& Product}{}
+  {Founder \& Product/Engineering Lead}{}
       \resumeItemListStart{}
-		\large{A stealth project that I am currently working on in parallel with my other projects, It is in the Health \& Fitness domain. This is a project that I am very excited about.}
-		\resumeItem{Stack: \textbf{Go, Go-chi, PostgreSQL, Redis, Docker, Kubernetes, Python, Pytorch, Terraform, AWS Lambda, AWS SQS, AWS S3, AWS RDS, AWS EC2, GitHub, GitHub Actions}}
-		\resumeItem{Lead Developer}
-		\resumeItem{Handling user studies and user research.}
-		\resumeItem{Building new features and made bug fixes based on user feedback.}
-		\resumeItem{Product Management}
-		\resumeItem{Currently in stealth mode}
-		\resumeItem{Go Backend built on Go-chi, PostgreSQL, Redis, and Docker and Kubernetes for deployment}
-		\resumeItem{Infrastructure as Code using Terraform}
-		\resumeItem{AWS (EC2, SQS, Lambda, RDS), GitHub Actions for CI/CD}
-		\resumeItem{Pytorch based Machine Learning Pipeline}
+		\resumeItem{Shaped a health and fitness platform concept for users, trainers, and nutritionists, connecting workout plans and progress tracking with diet, recipe, and social fitness workflows.}
+		\resumeItem{Built a Go service with PostgreSQL and Redis, Kubernetes deployment, Terraform infrastructure, and a PyTorch ML pipeline.}
+		\resumeItem{Implemented Go Chi API handlers for users, recipes, diets, ingredients, nutrients, and tags, backed by PostgreSQL/pgx and Redis.}
+		\resumeItem{Designed a multi-role platform spanning web, mobile, and administration, with shared client logic, role-aware authentication, and documented AWS/Vercel delivery options.}
+		\resumeItem{Set privacy-conscious analytics goals and designed future platform analytics and ML capabilities.}
       \resumeItemListEnd{}
-  \resumeHeadingListEnd{}
+	  \resumeHeadingListEnd{}
 
   \resumeHeadingListStart{}
   \resumeQuadHeading{\href{https://github.com/SushritPasupuleti/Rusty-Activity-Pub}{\uline{Full Rust ActivityPub Server Implementation}}}{Apr 2023 -- Apr 2024}
-  {Solo Founder \& Product}{}
+  {Founder \& Engineer}{}
       \resumeItemListStart{}
-		\large{A full ActivityPub Server Implementation built in Rust, without any external dependencies. the ActivityPub protocol is a W3C standard, this allows for interoperability with other ActivityPub implementations such as Mastodon, Pleroma, Pixelfed, etc. This repo could be used to bootstrap a basic ActivityPub platform that could sync with the previously mention services as well.}
-		\resumeItem{Stack: \textbf{Rust, SQLx, Axum, PostgreSQL, ActivityPub, GitHub, GitHub Actions}}
-		\resumeItem{Lead Developer}
-		\resumeItem{Rust Backend built on Axum, PostgreSQL database, with SQLx as the Query Builder}
-		\resumeItem{Aims to be 100\% compatible with the ActivityPub implementation used by Mastodon and W3C standards}
-		\resumeItem{Currently in development}
-		\resumeItem{Open Source}
+		\resumeItem{Built an open-source Rust ActivityPub server using Axum and PostgreSQL, without external application dependencies.}
+		\resumeItem{Designed the implementation around the W3C protocol for interoperability with federated services such as Mastodon, Pleroma, and Pixelfed.}
+		\resumeItem{Implemented modular user and WebFinger routes that return ActivityStreams actor representations and resolve federated identities.}
+		\resumeItem{Added token and authentication building blocks using PostgreSQL and SQLx migrations.}
       \resumeItemListEnd{}
-  \resumeHeadingListEnd{}
+	  \resumeHeadingListEnd{}
 
   \resumeHeadingListStart{}
   \resumeQuadHeading{{\uline{Expiry Date Tracker}}}{Feb 2024 -- Feb 2024}
-  {Solo Developer}{}
+  {Founder \& Engineer}{}
       \resumeItemListStart{}
-		\large{A simple Expiry Date tracker built on React Native, without too many external dependencies. This was built to help my mom keep track of the expiry dates of the products at home. It is clean and simple to use, and has a very minimalistic design.}
-		\resumeItem{Stack: \textbf{React Native, React, Expo, SQLite, Redux}}
-		\resumeItem{Currently awaiting approval on Google Play Store}
-		\resumeItem{Plans to add more features in the future}
-		\resumeItem{Plans to Open Source the project}
-		\resumeItem{Built in less than a week}
+		\resumeItem{Designed and built a household expiry tracker prototype in under a week using Expo React Native, Redux, and SQLite for Android, iOS, and web.}
+		\resumeItem{Implemented local item records for descriptions, images, expiry dates, reminder dates, and status, with add/update/delete flows.}
+		\resumeItem{Scheduled and canceled local reminders as expiry data changed, keeping household tracking available without a cloud backend.}
       \resumeItemListEnd{}
-  \resumeHeadingListEnd{}
+	  \resumeHeadingListEnd{}
 
+\clearpage
   \resumeHeadingListStart{}
   \resumeQuadHeading{{\uline{Braggi Election Management System - MeeVote}}}{Mar 2017 -- Aug 2022}
-  {Solo Founder \& Product}{}
+  {Founder \& Product/Engineering Lead}{}
       \resumeItemListStart{}
-		\large{This was the first project that I built, which was out of my domain, the platform "MeeVote", is an Election Management System, built for those contesting in elections. MeeVote aims to help leaders better manage their party workers to ensure faster reach and acquisition of voters. Also since it's me, under the hood there's some fancy AI magic happening too! This is currently under going a major rewrite for Country-wide deployment and support for multiple national parties.}
-		\resumeItem{Stack: \textbf{ReactJS, NextJS, React-Redux, Redux, AWS, ExpressJS, NodeJS, GitHub, GitHub Actions, MongoDB, PostgreSQL, Docker}}
-		\resumeItem{Lead Developer}
-		\resumeItem{Handled user studies and user research.}
-		\resumeItem{Build new features and made bug fixes based on user feedback.}
-		\resumeItem{Product Management}
-		\resumeItem{Maintaining this Project to this day}
-		\resumeItem{MERN Stack + React Native w/ React Bootstrap}
-		\resumeItem{AWS (EC2), GitHub Actions for CI/CD}
-		\resumeItem{Currently Rebuilding the Application to scale to Nation-Party Level for more minute control capable of handling Country-wide voter data.}
+		\resumeItem{Founded and iterated MeeVote to coordinate party workers, voter outreach, and field operations; shaped the product through stakeholder and user feedback.}
+		\resumeItem{Built voter and leader workflows organized by geographic hierarchy, including scoped voter lists, leader management, polling-status updates, and booth reporting in the legacy web platform.}
+		\resumeItem{Delivered the first platform iteration on a MERN and React Native stack; its product and architecture learnings informed the later countrywide, multi-party EMS 2.0 rebuild.}
       \resumeItemListEnd{}
-  \resumeHeadingListEnd{}
+	  \resumeHeadingListEnd{}
 
   \resumeHeadingListStart{}
   \resumeQuadHeading{\href{https://shoppingslots.in/}{\uline{Braggi Shopping \& Medical Slots}}}{Mar 2020 -- Jan 2021}
-  {Solo Founder \& Product}{}
+  {Founder \& Product/Engineering Lead}{}
       \resumeItemListStart{}
-		\large{During the lockdown, marketing is difficult, and getting work done remotely has been equally difficult, so I started working on a new project. Braggi's Shopping Slots platform took 2 weeks to build, it allows it's users to book a slot to shop at their local grocery store, the platform handles queues and allows shop owners to decide how many people they can accomodate on an hourly basis at their store, while ensuring that social distancing is followed. This was a fun project, because I deployed it much more quickly than anything before, while constantly working with the changing situations due to the pandemic, it's helped me greatly with my ability to understand the market as a whole and it's needs during times like these.}
-		\resumeItem{Stack: \textbf{ReactJS, React-Redux, Redux, AWS, ExpressJS, NodeJS, GitHub, GitHub Actions, MongoDB, Docker}}
-		\resumeItem{Lead Developer}
-		\resumeItem{Handled user studies and user research.}
-		\resumeItem{Build new features and made bug fixes based on user feedback.}
-		\resumeItem{Identified gap in the market for hospital slot reservation and refactored the project for it}
-		\resumeItem{Product Management}
-		\resumeItem{Maintaining this Project to this day}
+		\resumeItem{Took a local-shop booking and queue-management product from idea to release in two weeks during the pandemic, giving merchants controls for opening status, schedules, slot capacity, and reservations.}
+		\resumeItem{Adapted the product for hospital services with location-based discovery across state, city, area, and locality, plus hospital, unit, test, and available-slot browsing.}
+		\resumeItem{Built customer reservation flows alongside worker and administrator controls for assignments, service units, operating hours, slot capacity, and visit status.}
+		\resumeItem{Delivered React web and Flutter mobile clients backed by Express and MongoDB APIs, with Firebase integration and Socket.IO support.}
       \resumeItemListEnd{}
-  \resumeHeadingListEnd{}
+	  \resumeHeadingListEnd{}
 
   \resumeHeadingListStart{}
   \resumeQuadHeading{{\uline{Braggi Chatbot Platform}}}{Mar 2015 -- Mar 2017}
-  {Solo Founder \& Product}{}
+  {Founder \& Product/Engineering Lead}{}
       \resumeItemListStart{}
-		\large{Built a production quality chatbot service paired with cross-platform apps build on React and Flutter.}
-		\resumeItem{Stack: \textbf{ReactJS, React-Redux, Redux, AWS, ExpressJS, NodeJS, GitHub, GitHub Actions, MongoDB, Docker, TensoFlow, WPF, WinForms, Flutter}}
-		\resumeItem{Lead Developer}
-		\resumeItem{Handled user studies and user research.}
-		\resumeItem{Build new features and made bug fixes based on user feedback.}
-		\resumeItem{Iterated through multiple versions \& implementations of the product over the years to ensure that it was stable and reliable.}
-		\resumeItem{Product Management}
-		\resumeItem{Maintaining this Project to this day}
-		\resumeItem{Machine learning and Natural Language Processing Pipeline development}
-		\resumeItem{Handing training and testing of the chatbot}
-		\resumeItem{Open Sourced a community version}
+		\resumeItem{Built and iterated a production-quality chatbot service with React and Flutter applications, ML/NLP pipelines, and model training and testing workflows.}
+		\resumeItem{Implemented a TensorFlow/TFLearn neural intent classifier with NLTK text preprocessing, JSON-driven conversation patterns, context-state handling, and confidence-thresholded responses.}
+		\resumeItem{Exposed chatbot workflows through Django REST and built a React chat client with an admin analytics dashboard.}
+		\resumeItem{Open-sourced a community edition after multiple product iterations focused on stability and reliability.}
       \resumeItemListEnd{}
-  \resumeHeadingListEnd{}
+	  \resumeHeadingListEnd{}
 
-  \resumeHeadingListStart{}
-  \resumeQuadHeading{{\uline{Tesla+ Smart Electric Meter}}}{Mar 2015 -- Sep 2015}
-  {Product}{}
-      \resumeItemListStart{}
-		\large{A smart electric meter add-on that connects to a standard electric meter and reports all usage metrics to a local hub which makes the data available via a mobile app and also to administration. Qualified for the CBSE National Science Fair's National level with this project!}
-		\resumeItem{Stack: \textbf{ReactJS, Arduino}}
-		\resumeItem{Handled user studies and user research.}
-		\resumeItem{Identified a gap in the market for lack of alternatives to paper bills and lack of accessibility to meter-readings}
-		\resumeItem{Build new features and made bug fixes based on user feedback.}
-		\resumeItem{Product Management}
-      \resumeItemListEnd{}
-  \resumeHeadingListEnd{}
-
-%----------------CERTIFICATIONS--------------
-\section{\LARGE{Certifications}}
-  \large{I usually teach myself things online over first-party Docs or FreeCodeCamp and avoid taking courses so that I can move at my pace. Sometimes however if a course is really good and worth the time I do get into it, like the ones below.}
-  \resumeItemListStart{}
-    \resumeItem{\href{https://www.coursera.org/account/accomplishments/specialization/certificate/HYKASZDT4AXM}{\uline{Google Project Management}} - Took sometime out after my graduation to standarize my project management skills. This course was a great help in that regard.}
-  \resumeItemListEnd{}
-
-%-----------------Accomplishments------------
-\section{\LARGE{Accomplishments/Brags/Hobbies}}
-\large{Cool things I've done and things I like to do in my free time!}
-\resumeItemListStart{}
-\resumeItem{Published my first Application (SAM, mentioned above) at the age of 15, all while organically growing a dedicated blog, FB Page to promote it.}
-\resumeItem{Self-Hosted my first Website at 16 on a Raspberry Pi 3B+ using LAMP Stack.}
-\resumeItem{Built my own linux distro from Gentoo Linux, with final installation size of \textasciitilde{}350MB for self-hosting applications.}
-\resumeItem{Self-Hosting my HomeLab locally using Proxmox, which also hosts my local Windows VM (with GPU Passtrhough on non-enterprise Nvidia Hardware) and Docker (PostgreSQL, Jenkins, Gitea, NextCloud, HomeAssistant etc) for my development needs.}
-\resumeItem{Use Ansible to automate setup and tear down of all my HomeLab VMs.}
-\resumeItem{Have 150K+ Reads on Medium with over 700 followers.}
-\resumeItem{Taught myself Data Science to perform analyses on user data to improve my products and act on feedback, managed to increase user interest in products with the same.}
-\resumeItem{Taught myself Video Editing and Graphic Design to promote my projects (Lead to the creation of my YT channel and other dedicated Social Media handles for projects like skillShack();)}
-\resumeItem{Have been a part of the Microsoft for Startups Program for skillShack();}
-\resumeItem{Help out local startups with their tech needs (Web Dev, App Dev, UI/UX, System Design, DevOps, Hiring and Marketing) from time to time.}
-\resumeItem{Gave a TedX talk at the age of 17 (Mentioned above)}
-\resumeItem{Co-presented a GDG Talk:Running Fast, Explainable and Governed AI with Lyric AI with Ravi Tadepalli (Country Head, Lyric), using agent-driven healthcare chart audits as a case study.}
-\resumeItem{I mentor students and help them with their projects and career guidance. Also host webinars for colleges (Mentioned below).}
-\resumeItem{I daily drive Neovim as my main editor, with a custom config that I've been working putting together to act as an IDE replacement for my needs.}
-\resumeItem{I started using NixOS as my daily driver recently, and have a hyper-customized setup for my needs, that can be deployed on any machine with a single command.}
-\resumeItem{Side Project of Note: Working on an ActivityPub based social network, that is completely decentralized and self-hostable, with a focus on privacy and security.}
-\resumeItemListEnd{}
 
 
 \end{document}
