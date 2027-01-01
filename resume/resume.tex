@@ -107,7 +107,7 @@
 
 \vspace{0.5em}
 
-Technically hands-on engineering and product leader who turns complex business domains into production systems and measurable business workflows. Experience spans healthcare payment integrity, clinical policy, claims rules, election operations, and developer platforms. Leads teams and applies disciplined AI development lifecycle practices across specifications, AI-assisted engineering, evaluation, governance, human review, and production observability.
+Technically hands-on engineering and product leader who turns complex business domains into production systems and measurable business workflows. Experience spans healthcare payment integrity, clinical policy, claims rules, election operations, and developer platforms. Leads teams and applies disciplined AI development lifecycle practices across specifications, AI-assisted engineering, evaluation, governance, human review, and production observability. Practices AI-DLC personally by orchestrating Copilot and Codex subagents across remote homelab sessions to plan, build, verify, and deploy working software.
 
 \vspace{0.5em}
 
@@ -117,6 +117,8 @@ Technically hands-on engineering and product leader who turns complex business d
   \item Built healthcare payment integrity systems spanning rules, clinical policy, chart audit, and disability prediction, with reported impact in the millions of dollars.
   \item Designed a real-time rules platform tested against tens of millions of claims and created clinical concept-to-code workflows with human review.
   \item Built founder-led products including a developer community reaching users in more than 130 countries.
+  \item Built a self-hosted AI engineering lab with Kubernetes, NVIDIA GPU containers, local model serving, observability, and remote development environments.
+  \item Practice AI-DLC hands-on by orchestrating Copilot and Codex subagents across remote homelab sessions, from task decomposition and parallel implementation through review, verification, and deployment.
 \end{itemize}
 
 \vspace{0.5em}
@@ -142,9 +144,9 @@ Selected recognition: Microsoft for Startups alumnus; TEDx speaker; co-presenter
 %--------------SKILLS------------------------
 \section{\LARGE{Technical Skills}}
   \resumeHeadingListStart{}
-    \item\normalsize{AI-DLC \& AI: agentic systems, RAG, LLM evaluation and guardrails, MLOps, PyTorch, MedGemma, Spark/Databricks, MLflow.}
+    \item\normalsize{AI-DLC \& AI: agentic systems, Copilot/Codex subagent orchestration, RAG, LLM evaluation and guardrails, local Ollama/vLLM, MLOps, PyTorch, MedGemma, Spark/Databricks, MLflow.}
     \item\normalsize{Architecture: Go, Python, Rust, TypeScript, Kafka, PostgreSQL/pgvector, rules engines, distributed and multi-tenant systems.}
-    \item\normalsize{Cloud \& operations: Azure, AWS, Kubernetes, Docker, Terraform, CI/CD, observability, security and compliance.}
+    \item\normalsize{Cloud \& operations: Azure, AWS, Proxmox, k3s/Kubernetes, NVIDIA GPU containers, Docker, Terraform, CI/CD, observability, security and compliance.}
     \item\normalsize{Leadership: technical strategy, portfolio planning, estimation, executive communication, hiring, mentoring, RFPs, customer demos, ADRs.}
   \resumeHeadingListEnd{}
 
@@ -238,17 +240,6 @@ Selected recognition: Microsoft for Startups alumnus; TEDx speaker; co-presenter
 \clearpage
 \section{\LARGE{Projects}}
   \resumeHeadingListStart{}
-  \resumeQuadHeading{\href{https://skillshack.dev/}{\uline{skillShack();}}}{Feb 2021 -- Apr 2024}
-  {Founder \& Product/Engineering Lead}{}
-      \resumeItemListStart{}
-		\resumeItem{Founded and grew a professional learning and project-sharing community to users in more than 130 countries; selected for Microsoft for Startups. Led product strategy and engineering across Next.js web, React Native mobile, an Express API, and a separate FastAPI inference service.}
-		\resumeItem{Used user studies and Google Analytics behavior data to prioritize features, onboarding, and product fixes.}
-		\resumeItem{Shipped GitHub project showcases, an embedded Monaco editor, coding challenges, quizzes, tag-based discovery, a reputation system, and challenge-ranking inference to support community learning and personalized discovery.}
-		\resumeItem{Automated certificate and Open Graph image generation and led SEO, structured metadata, CI/CD, staging, and configurable AWS/Azure deployment.}
-      \resumeItemListEnd{}
-	  \resumeHeadingListEnd{}
-
-  \resumeHeadingListStart{}
   \resumeQuadHeading{{\uline{Braggi Election Management System (2.0)}}}{Aug 2022 -- Apr 2024}
   {Founder \& Product/Engineering Lead}{}
       \resumeItemListStart{}
@@ -260,6 +251,71 @@ Selected recognition: Microsoft for Startups alumnus; TEDx speaker; co-presenter
 		\resumeItem{In a later modernization prototype, mapped complex election, polling, reporting, and scoped-access workflows into a modular API-first design using Go, Next.js, shared TypeScript contracts, and PostgreSQL.}
 		\resumeItem{Applied AI-DLC discipline to modernization work through sequenced, traceable work packages, source and contract-first changes, versioned migrations, synthetic-data tests, documented architecture, and explicit human acceptance gates.}
 		\resumeItem{Prototyped governed operational analytics: durable Go worker leases dispatch aggregate-only import-quality evaluations to a private FastAPI evaluator, while capacity candidates pass through time-aware calibration and holdout checks before any production promotion.}
+      \resumeItemListEnd{}
+	  \resumeHeadingListEnd{}
+
+  \resumeHeadingListStart{}
+  \resumeQuadHeading{\href{https://skillshack.dev/}{\uline{skillShack();}}}{Feb 2021 -- Apr 2024}
+  {Founder \& Product/Engineering Lead}{}
+      \resumeItemListStart{}
+		\resumeItem{Founded and grew a professional learning and project-sharing community to users in more than 130 countries; selected for Microsoft for Startups. Led product strategy and engineering across Next.js web, React Native mobile, an Express API, and a separate FastAPI inference service.}
+		\resumeItem{Used user studies and Google Analytics behavior data to prioritize features, onboarding, and product fixes.}
+		\resumeItem{Shipped GitHub project showcases, an embedded Monaco editor, coding challenges, quizzes, tag-based discovery, a reputation system, and challenge-ranking inference to support community learning and personalized discovery.}
+		\resumeItem{Automated certificate and Open Graph image generation and led SEO, structured metadata, CI/CD, staging, and configurable AWS/Azure deployment.}
+      \resumeItemListEnd{}
+	  \resumeHeadingListEnd{}
+
+  \resumeHeadingListStart{}
+  \resumeQuadHeading{\href{https://github.com/SushritPasupuleti/portfolio-zero}{\uline{Portfolio Puffin: Local LLM Portfolio \& Market Analysis}}}{Nov 2026 -- Present}
+  {Builder}{}
+      \resumeItemListStart{}
+		\resumeItem{Built local-first investment tooling with a React/Vite/TypeScript dashboard and FastAPI/SQLite API for Zerodha holdings, positions, mutual-fund holdings, SIP schedules, and portfolio snapshots, alongside Streamlit market-analysis workflows for Indian stocks, ETFs, funds, gold, and silver.}
+		\resumeItem{Implemented a separate manual-position ledger, CSV import/export and bulk edits, import preview/commit flows, live P\&L enrichment, cached RSS/news data, and source-aware portfolio projections.}
+		\resumeItem{Integrated local Ollama, MLX, and vLLM model workflows for structured portfolio and market reviews, news digests, risk factors, and opportunity analysis; added metals signals using RSI, moving averages, 52-week context, and the gold/silver ratio.}
+		\resumeItem{Generated Markdown and PDF reports, packaged applications with Docker multi-architecture builds and GitHub Container Registry publishing, and deployed the portfolio dashboard to k3s with persistent homelab storage.}
+      \resumeItemListEnd{}
+	  \resumeHeadingListEnd{}
+
+\clearpage
+  \resumeHeadingListStart{}
+  \resumeQuadHeading{{\uline{Braggi Election Management System - MeeVote}}}{Mar 2017 -- Aug 2022}
+  {Founder \& Product/Engineering Lead}{}
+      \resumeItemListStart{}
+		\resumeItem{Founded and iterated MeeVote to coordinate party workers, voter outreach, and field operations; shaped the product through stakeholder and user feedback.}
+		\resumeItem{Built voter and leader workflows organized by geographic hierarchy, including scoped voter lists, leader management, polling-status updates, and booth reporting in the legacy web platform.}
+		\resumeItem{Delivered the first platform iteration on a MERN and React Native stack; its product and architecture learnings informed the later countrywide, multi-party EMS 2.0 rebuild.}
+      \resumeItemListEnd{}
+	  \resumeHeadingListEnd{}
+
+  \resumeHeadingListStart{}
+  \resumeQuadHeading{\href{https://shoppingslots.in/}{\uline{Braggi Shopping \& Medical Slots}}}{Mar 2020 -- Jan 2021}
+  {Founder \& Product/Engineering Lead}{}
+      \resumeItemListStart{}
+		\resumeItem{Took a local-shop booking and queue-management product from idea to release in two weeks during the pandemic, giving merchants controls for opening status, schedules, slot capacity, and reservations.}
+		\resumeItem{Adapted the product for hospital services with location-based discovery across state, city, area, and locality, plus hospital, unit, test, and available-slot browsing.}
+		\resumeItem{Built customer reservation flows alongside worker and administrator controls for assignments, service units, operating hours, slot capacity, and visit status.}
+		\resumeItem{Delivered React web and Flutter mobile clients backed by Express and MongoDB APIs, with Firebase integration and Socket.IO support.}
+      \resumeItemListEnd{}
+	  \resumeHeadingListEnd{}
+
+  \resumeHeadingListStart{}
+  \resumeQuadHeading{\href{https://github.com/SushritPasupuleti/homelab}{\uline{AI Homelab \& Remote Development Platform}}}{Sep 2026 -- Present}
+  {Builder \& AI-DLC Practitioner}{}
+      \resumeItemListStart{}
+		\resumeItem{Provisioned a LAN Kubernetes stack with a single HTTPS ingress, private CA, local DNS, persistent workloads, deployment scripts, and a Go Bubble Tea control TUI.}
+		\resumeItem{Deployed local AI services including Ollama, Unsloth API and Studio, Open WebUI, Hermes, and OpenSERP, with optional vLLM and NVIDIA GPU-backed inference plus CPU fallback paths.}
+		\resumeItem{Added Prometheus/Grafana monitoring, Uptime Kuma, Portainer, and self-hosted portfolio and market-analysis workloads; documented service operations, model management, storage, and recovery workflows.}
+		\resumeItem{Set up Proxmox-hosted remote development environments for Neovim and VS Code. Orchestrate Copilot and Codex subagents from remote homelab sessions to decompose tasks, implement in parallel, review and verify changes, and deploy working updates.}
+      \resumeItemListEnd{}
+	  \resumeHeadingListEnd{}
+
+  \resumeHeadingListStart{}
+  \resumeQuadHeading{\href{https://github.com/SushritPasupuleti/nvidia-containers}{\uline{NVIDIA GPU Containers for ML Workloads}}}{Aug 2025 -- Aug 2025}
+  {Builder}{}
+      \resumeItemListStart{}
+		\resumeItem{Built NVIDIA CUDA-based Docker images for PyTorch and Hugging Face Transformers/Accelerate, with custom CUDA runtime variants and in-container GPU verification scripts.}
+		\resumeItem{Validated NVIDIA GPU access through Docker's NVIDIA runtime and NixOS CDI device passthrough, checking both host visibility with nvidia-smi and framework-level CUDA availability.}
+		\resumeItem{Added Make targets to build and run the base, Transformers, and custom CUDA images, forming a reusable GPU workload foundation for later local AI and homelab projects.}
       \resumeItemListEnd{}
 	  \resumeHeadingListEnd{}
 
@@ -293,28 +349,6 @@ Selected recognition: Microsoft for Startups alumnus; TEDx speaker; co-presenter
 		\resumeItem{Designed and built a household expiry tracker prototype in under a week using Expo React Native, Redux, and SQLite for Android, iOS, and web.}
 		\resumeItem{Implemented local item records for descriptions, images, expiry dates, reminder dates, and status, with add/update/delete flows.}
 		\resumeItem{Scheduled and canceled local reminders as expiry data changed, keeping household tracking available without a cloud backend.}
-      \resumeItemListEnd{}
-	  \resumeHeadingListEnd{}
-
-\clearpage
-  \resumeHeadingListStart{}
-  \resumeQuadHeading{{\uline{Braggi Election Management System - MeeVote}}}{Mar 2017 -- Aug 2022}
-  {Founder \& Product/Engineering Lead}{}
-      \resumeItemListStart{}
-		\resumeItem{Founded and iterated MeeVote to coordinate party workers, voter outreach, and field operations; shaped the product through stakeholder and user feedback.}
-		\resumeItem{Built voter and leader workflows organized by geographic hierarchy, including scoped voter lists, leader management, polling-status updates, and booth reporting in the legacy web platform.}
-		\resumeItem{Delivered the first platform iteration on a MERN and React Native stack; its product and architecture learnings informed the later countrywide, multi-party EMS 2.0 rebuild.}
-      \resumeItemListEnd{}
-	  \resumeHeadingListEnd{}
-
-  \resumeHeadingListStart{}
-  \resumeQuadHeading{\href{https://shoppingslots.in/}{\uline{Braggi Shopping \& Medical Slots}}}{Mar 2020 -- Jan 2021}
-  {Founder \& Product/Engineering Lead}{}
-      \resumeItemListStart{}
-		\resumeItem{Took a local-shop booking and queue-management product from idea to release in two weeks during the pandemic, giving merchants controls for opening status, schedules, slot capacity, and reservations.}
-		\resumeItem{Adapted the product for hospital services with location-based discovery across state, city, area, and locality, plus hospital, unit, test, and available-slot browsing.}
-		\resumeItem{Built customer reservation flows alongside worker and administrator controls for assignments, service units, operating hours, slot capacity, and visit status.}
-		\resumeItem{Delivered React web and Flutter mobile clients backed by Express and MongoDB APIs, with Firebase integration and Socket.IO support.}
       \resumeItemListEnd{}
 	  \resumeHeadingListEnd{}
 
