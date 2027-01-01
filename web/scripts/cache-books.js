@@ -1,6 +1,6 @@
 /**
- * Build-time script to cache book metadata
- * Run during `next build` to pre-fetch all book covers and descriptions
+ * Build-time script to prepare book metadata from the checked-in local cache.
+ * Pass --refresh to fetch updates from Open Library when network access is available.
  * Saves to public/data/books-cache.json
  */
 
@@ -18,7 +18,7 @@ async function fetchBookMetadata(isbn13) {
     });
 
     if (!response.ok) {
-      console.warn(`Could not fetch data for ISBN ${isbn13}`);
+      console.warn(`Open Library returned HTTP ${response.status} for ISBN ${isbn13}; keeping cached metadata.`);
       return { isbn13 };
     }
 
@@ -36,13 +36,14 @@ async function fetchBookMetadata(isbn13) {
         : undefined,
     };
   } catch (error) {
-    console.error(`Error fetching book data for ISBN ${isbn13}:`, error.message);
+    console.warn(`Open Library refresh failed for ISBN ${isbn13}: ${error.message}`);
     return { isbn13 };
   }
 }
 
 async function cacheBooksData() {
-  console.log('🔄 Caching book metadata...');
+  const refresh = process.argv.includes('--refresh');
+  console.log(refresh ? '🔄 Refreshing book metadata from Open Library...' : '📚 Preparing book metadata from the local cache...');
 
   const cacheDir = path.join(process.cwd(), 'public', 'data');
   const cachePath = path.join(cacheDir, 'books-cache.json');
@@ -55,17 +56,42 @@ async function cacheBooksData() {
     fs.mkdirSync(cacheDir, { recursive: true });
   }
 
+  if (!refresh && BOOKS.every((book) => previousCache[book.isbn13])) {
+    const cachedBooks = {};
+    for (const book of BOOKS) {
+      const previous = previousCache[book.isbn13];
+      cachedBooks[book.isbn13] = {
+        ...previous,
+        ...book,
+        isbn13: book.isbn13,
+        coverUrl: previous.coverUrl || `https://covers.openlibrary.org/b/isbn/${book.isbn13}-M.jpg?default=false`,
+      };
+    }
+
+    const serialized = JSON.stringify(cachedBooks, null, 2);
+    const existing = fs.readFileSync(cachePath, 'utf8');
+    if (existing !== serialized) fs.writeFileSync(cachePath, serialized);
+    console.log(`✅ Prepared ${BOOKS.length} books from local data and cache (network refresh disabled).`);
+    return cachedBooks;
+  }
+
+  if (!refresh) {
+    console.log('Some books are missing from the local cache; using source data for those entries.');
+  }
+
   const cachedBooks = {};
 
   for (const book of BOOKS) {
     try {
-      console.log(`📚 Fetching metadata for: ${book.title}`);
-      const metadata = await fetchBookMetadata(book.isbn13);
+      const previous = previousCache[book.isbn13] || {};
+      const metadata = refresh
+        ? await fetchBookMetadata(book.isbn13)
+        : { isbn13: book.isbn13 };
       const usefulMetadata = Object.fromEntries(
         Object.entries(metadata).filter(([, value]) => value !== undefined && value !== null && value !== '')
       );
       cachedBooks[book.isbn13] = {
-        ...(previousCache[book.isbn13] || {}),
+        ...previous,
         ...book,
         ...usefulMetadata,
       };
@@ -86,7 +112,7 @@ async function cacheBooksData() {
 
   // Save to cache file
   fs.writeFileSync(cachePath, JSON.stringify(cachedBooks, null, 2));
-  console.log(`✅ Cached ${Object.keys(cachedBooks).length} books to ${cachePath}`);
+  console.log(`✅ Prepared ${Object.keys(cachedBooks).length} books${refresh ? ' after Open Library refresh' : ' from local source data'} at ${cachePath}`);
 
   return cachedBooks;
 }

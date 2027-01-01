@@ -1,7 +1,8 @@
 import * as React from "react";
+import Image from "next/image";
 import { useTerminalTheme, mono } from "../../../terminal-theme";
 
-const ImagePopup = ({ visible, setVisible, img }: { visible: boolean, setVisible: (v: boolean) => void, img: string }) => {
+const ImagePopup = ({ visible, setVisible, img, alt }: { visible: boolean, setVisible: (v: boolean) => void, img: string, alt: string }) => {
   const { c } = useTerminalTheme();
   if (!visible) return null;
   return (
@@ -19,7 +20,7 @@ const ImagePopup = ({ visible, setVisible, img }: { visible: boolean, setVisible
       }}
     >
       <div style={{ border: `1px solid ${c.border}`, borderRadius: "4px", overflow: "hidden", maxWidth: "90vw", maxHeight: "90vh" }}>
-        <img src={img} alt="Project Image" style={{ maxWidth: "90vw", maxHeight: "90vh", display: "block" }} />
+        <Image src={img} alt={alt} width={1600} height={1200} sizes="90vw" style={{ width: "auto", height: "auto", maxWidth: "90vw", maxHeight: "90vh", display: "block" }} />
       </div>
     </div>
   );

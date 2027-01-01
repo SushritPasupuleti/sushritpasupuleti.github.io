@@ -32,7 +32,7 @@ To build and refresh the checked-in Pages deployment payload:
 make -C web prepare
 ```
 
-This runs the app build (RSS and reading-list cache generation plus Next.js static export) and copies `web/out/` into the repository root. Review the generated diff with the corresponding source changes. GitHub Pages needs both the changed source and the matching root export committed together.
+This runs the app build (RSS generation, reading-list cache preparation from local data, and Next.js static export) and copies `web/out/` into the repository root. It does not fetch external book metadata. To intentionally refresh that metadata when network access is available, run `yarn refresh-books` from `web/` first. Review the generated diff with the corresponding source changes. GitHub Pages needs both the changed source and the matching root export committed together.
 
 ## Website and résumé content source
 

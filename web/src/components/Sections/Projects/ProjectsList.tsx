@@ -76,7 +76,7 @@ const Project = (props: any) => {
 					))}
 				</div>
 			)}
-			<ImagePopup visible={popupVisible} setVisible={setPopupVisible} img={popupImg || ""} />
+			<ImagePopup visible={popupVisible} setVisible={setPopupVisible} img={popupImg || ""} alt={p.product} />
 		</TuiBox>
 	);
 }

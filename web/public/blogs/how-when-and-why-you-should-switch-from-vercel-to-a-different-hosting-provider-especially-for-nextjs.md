@@ -63,26 +63,26 @@ Now all this for free is quite generous and I actually made a simple chart compa
 
 ![https://cdn-images-1.medium.com/max/800/1*04kZtWA2QaGi-BKFwdUGeA.png](https://cdn-images-1.medium.com/max/800/1*04kZtWA2QaGi-BKFwdUGeA.png)
 
-For mobile users, if the above table isn’t clear let me just summarize by saying that the free tier (if fully utilized to all limits set by Vercel) would cost Vercel about $29.30. That is almost $30 per user (there are a few things to keep in mind like function invocation costs, which are $0.20 per Million Invocations that Vercel does not charge you), quite a huge number considering Vercel has about 25,000 customers ([source](https://venturebeat.com/2021/11/23/web-app-dev-platform-vercel-lands-150m/#:~:text=Among%20the%2025%2C000%20customers%20using,Capital%20managing%20partner%20Glenn%20Solomon.)). Here is a quote from the article talking about their recent (well deserved) fundraise:
+For mobile users, if the above table isn’t clear let me just summarize by saying that the free tier (if fully utilized to all limits set by Vercel) would cost Vercel about \$29.30. That is almost \$30 per user (there are a few things to keep in mind like function invocation costs, which are \$0.20 per Million Invocations that Vercel does not charge you), quite a huge number considering Vercel has about 25,000 customers ([source](https://venturebeat.com/2021/11/23/web-app-dev-platform-vercel-lands-150m/#:~:text=Among%20the%2025%2C000%20customers%20using,Capital%20managing%20partner%20Glenn%20Solomon.)). Here is a quote from the article talking about their recent (well deserved) fundraise:
 
 > [Vercel] operates a content delivery network (CDN) in 70 cities globally that sits between the internet and Vercel deployments, receiving over 24 billion unique requests per week. The company claims the CDN serves 9 petabytes of data, scaling from millions to billions of web pages through dynamic code execution.
 > 
 
-That is a lot of traffic and you can probably imagine how much of it stems from free tier users (I will make no estimates here, but feel free to assume any percentage of free users among the 25K and $30 cost per user).
+That is a lot of traffic and you can probably imagine how much of it stems from free tier users (I will make no estimates here, but feel free to assume any percentage of free users among the 25K and \$30 cost per user).
 
-**Pro Tier**: Let’s look at the “Pro” tier which starts at $20(+$10 for analytics).
+**Pro Tier**: Let’s look at the “Pro” tier which starts at \$20(+\$10 for analytics).
 
 ![https://cdn-images-1.medium.com/max/800/1*0y_8thhhZ-UHOE3IG1Vkkg.png](https://cdn-images-1.medium.com/max/800/1*0y_8thhhZ-UHOE3IG1Vkkg.png)
 
 ![https://cdn-images-1.medium.com/max/800/1*DwXEf2bwNXsqPDqnL4tiPA.png](https://cdn-images-1.medium.com/max/800/1*DwXEf2bwNXsqPDqnL4tiPA.png)
 
-So as you can see, the bump in limits from Hobby to Pro range between 3–10 fold depending on the type of resource. Let’s recollect that the Hobby tier when deployed with AWS would cost $29.30 and the Pro tier (with a 3–10 time limit increase) starts at $20(+$10 analytics).
+So as you can see, the bump in limits from Hobby to Pro range between 3–10 fold depending on the type of resource. Let’s recollect that the Hobby tier when deployed with AWS would cost \$29.30 and the Pro tier (with a 3–10 time limit increase) starts at \$20(+\$10 analytics).
 
 Now let's open Excel one more time and compare these two plans!
 
 ![https://cdn-images-1.medium.com/max/800/1*IhL1B3_yhanmP1hJdSwQcQ.png](https://cdn-images-1.medium.com/max/800/1*IhL1B3_yhanmP1hJdSwQcQ.png)
 
-For mobile users, the summary is as follows: for the $30 you pay (as long as you don’t exceed any of these limits, beyond which you pay quota-based prices) Vercel spends $236.30 to service you. So for every user who subscribes to Pro while staying within its limits, Vercel spends $206.30 servicing you.
+For mobile users, the summary is as follows: for the \$30 you pay (as long as you don’t exceed any of these limits, beyond which you pay quota-based prices) Vercel spends \$236.30 to service you. So for every user who subscribes to Pro while staying within its limits, Vercel spends \$206.30 servicing you.
 
 - *Sweats** oh boy, Vercel has been such a great value so far! And this probably explains why everyone including myself loves it so much, because even though not everyone has done the math, it is clear just how much value you are getting for your money (and usually for no money).
 
@@ -96,7 +96,7 @@ Now in the screenshots from the Vercel websites I’ve included above, you would
 
 ![https://cdn-images-1.medium.com/max/800/1*u9cxvpQK8eyG2E4TYNogDA.png](https://cdn-images-1.medium.com/max/800/1*u9cxvpQK8eyG2E4TYNogDA.png)
 
-When you hover over it, you see that upon exhausting the allocated 1TB of Bandwidth (per month) you will be charged an extra $55 per 100GB (or $550 per 1TB going forward).
+When you hover over it, you see that upon exhausting the allocated 1TB of Bandwidth (per month) you will be charged an extra \$55 per 100GB (or \$550 per 1TB going forward).
 
 Now obviously this is something you will not hit as a solo developer building and deploying projects for your Portfolio, but as someone serving a website to 1000s of users a day you are sure to saturate the first 1TB and move into the next 100GB.
 
@@ -104,9 +104,9 @@ Let’s just consider a simple load on our website that just exceeds the Pro tie
 
 ![https://cdn-images-1.medium.com/max/800/1*n67U8fJoMrh1M305ywcpRw.png](https://cdn-images-1.medium.com/max/800/1*n67U8fJoMrh1M305ywcpRw.png)
 
-Again, for mobile users, you can see that the final bills for AWS and Vercel after exceeding the 1TB Bandwidth Quota are $85 and $251.30 respectively.
+Again, for mobile users, you can see that the final bills for AWS and Vercel after exceeding the 1TB Bandwidth Quota are \$85 and \$251.30 respectively.
 
-The Vercel bill jumped from $30 to $85 (Straight addition of $55), while the AWS bill jumped from $236.30 to $251.30 (a modest $15 increase).
+The Vercel bill jumped from \$30 to \$85 (Straight addition of \$55), while the AWS bill jumped from \$236.30 to \$251.30 (a modest \$15 increase).
 
 Before we draw a conclusion, let's look at a scenario where we consume an extra 500GB and 1TB over the base 1TB limit.
 
@@ -122,19 +122,19 @@ Again, for mobile users, let's summarize the final bills for AWS and Vercel:
 
 For 500GB over the base 1TB transfer limit:
 
-- AWS: $311.30 (increased by $40 from $251)
-- Vercel: $305.30 (increased by $220.30 from $85)
+- AWS: \$311.30 (increased by \$40 from \$251)
+- Vercel: \$305.30 (increased by \$220.30 from \$85)
 
 For 1TB over the base 1TB transfer limit:
 
-- AWS: $386.00 (increased by $74.7 from $311.30)
-- Vercel: $580.00 (increased by $274.70 from $305.30)
+- AWS: \$386.00 (increased by \$74.7 from \$311.30)
+- Vercel: \$580.00 (increased by \$274.70 from \$305.30)
 
 ![https://cdn-images-1.medium.com/max/800/1*96vu865sDgtTbGw6q0MXyQ.gif](https://cdn-images-1.medium.com/max/800/1*96vu865sDgtTbGw6q0MXyQ.gif)
 
 Well as you can see, once you double the bandwidth consumed across both, you see just how much wider the gap between AWS and Vercel gets. Needless to say, for anyone on a tight budget the rising cost difference between the two will become the primary consumer of funds.
 
-And yes I acknowledge there are a lot of factors we did not take into account like increased Serverless Function Execution Time costs, image optimization (this will bleed your money on Vercel but is so handy and bordering on magical). In the end, no matter how you twist your dials, there will be a point beyond which Vercel will hit a point of diminishing returns, the insane value of 200$ worth of compute you get while you stay below the base limits of the Pro Tier will be quickly lost.
+And yes I acknowledge there are a lot of factors we did not take into account like increased Serverless Function Execution Time costs, image optimization (this will bleed your money on Vercel but is so handy and bordering on magical). In the end, no matter how you twist your dials, there will be a point beyond which Vercel will hit a point of diminishing returns, the insane value of 200\$ worth of compute you get while you stay below the base limits of the Pro Tier will be quickly lost.
 
 Now we are close to a conclusion for the problem part and will soon venture into possible solutions, like the AWS config I’ve been referring to since the start, but before that, I encourage anyone on a tight budget to run your numbers and see just how far it makes sense for you to stick to Vercel. It must also be accepted that moving out of Vercel with something like Next.js is going to be painful, hard to manage, debug, troubleshoot as such there will be higher costs on your end, but if you are that kind of a developer (I am one) then it would be worth it for you to move away from Vercel, and for the rest, who are just hacking away at a MVP and testing waters with a small group of users, you could stomach the excess costs in exchange for all the time saved in trying to set up an AWS or any other platform equivalent deployment for Next.js.
 

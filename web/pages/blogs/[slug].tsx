@@ -5,6 +5,7 @@ import { GetStaticProps, GetStaticPaths } from "next";
 import React, { useState, useCallback, useEffect, useMemo } from "react";
 import { useTheme as useNextTheme } from "next-themes";
 import Link from "next/link";
+import Image from "next/image";
 import Head from "next/head";
 import ShareSheet from "../../src/components/ShareSheet";
 import RssSubscribe from "../../src/components/RssSubscribe";
@@ -196,9 +197,10 @@ function getTerminalComponents(c: typeof darkPalette, isDark: boolean): Partial<
   hr: () => (
     <hr style={{ border: "none", borderTop: `1px dashed ${c.separator}`, margin: "2rem 0" }} />
   ),
-  img: ({ src, alt }) => (
-    <img src={src} alt={alt || ""} style={{ maxWidth: "100%", border: `1px solid ${c.border}`, borderRadius: "2px", margin: "1rem 0", display: "block" }} />
-  ),
+  img: ({ src, alt }) => {
+    if (typeof src !== "string" || !src) return null;
+    return <Image src={src} alt={alt || ""} width={1200} height={800} sizes="100vw" style={{ width: "auto", height: "auto", maxWidth: "100%", border: `1px solid ${c.border}`, borderRadius: "2px", margin: "1rem 0", display: "block" }} />;
+  },
   table: ({ children }) => (
     <div style={{ overflowX: "auto", margin: "1.25rem 0" }}>
       <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: mono, fontSize: "0.85rem", border: `1px solid ${c.border}` }}>{children}</table>
