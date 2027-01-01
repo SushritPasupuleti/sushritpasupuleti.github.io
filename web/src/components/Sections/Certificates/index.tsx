@@ -2,15 +2,9 @@ import * as React from 'react'
 import CertificatesList from './certificatesList';
 import { useTerminalTheme, mono } from "../../../terminal-theme";
 import TuiSectionHeader from "../../TuiSectionHeader";
+import portfolioContent from "../../../data/portfolio-content.json";
 
-const coursesList: any = [
-	{
-		title: 'Google Project Management',
-		description: 'Took sometime out after my graduation to standarize my project management skills. This course was a great help in that regard.',
-		url: 'assets/GooglePMCert.pdf',
-		originalUrl: 'https://www.coursera.org/account/accomplishments/specialization/certificate/HYKASZDT4AXM',
-	},
-];
+const coursesList = portfolioContent.certificates;
 
 function Certificates() {
 	const { c } = useTerminalTheme();

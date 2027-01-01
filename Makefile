@@ -53,3 +53,22 @@ summaries-clean:
 	@echo "Removed web/public/blog-summaries/"
 
 .PHONY: summaries summaries-overwrite summaries-fast summaries-clean
+
+# ── Repository consistency ──────────────────────────────────────────────────
+
+check-repo:
+	@node tools/check-theme-contrast.js
+	@node tools/check-repo-parity.js
+
+help:
+	@echo "check-repo       Check the tracked Pages payload and résumé parity"
+	@echo "check-theme      Check palette text contrast for both color modes"
+	@echo "web prepare      Build and refresh the GitHub Pages export"
+	@echo "resume default   Regenerate and compile the résumé PDF"
+	@echo "summaries        Generate blog summaries (requires the configured AI pipeline)"
+	@echo "audio            Generate blog audio (requires the configured audio pipeline)"
+
+check-theme:
+	@node tools/check-theme-contrast.js
+
+.PHONY: check-repo check-theme help

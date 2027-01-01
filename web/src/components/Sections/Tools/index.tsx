@@ -3,16 +3,11 @@ import { BsGithub } from "react-icons/bs";
 import { useTerminalTheme, mono } from "../../../terminal-theme";
 import TuiSectionHeader from "../../TuiSectionHeader";
 import TuiBox from "../../TuiBox";
+import portfolioContent from "../../../data/portfolio-content.json";
 
-const tools: Array<String> = [
-	"NixOS", "Neovim", "tmux", "lazygit", "ranger", "proxmox",
-	"pgAdmin", "Postman", "fish", "kitty", "And More..."
-];
+const tools = portfolioContent.tools.tools;
 
-const toolsPM: Array<String> = [
-	"Jira", "Confluence", "Asana", "Slack w/ Webhooks",
-	"GSuite", "Office 365", "GitHub Actions", "And More..."
-];
+const toolsPM = portfolioContent.tools.toolsPM;
 
 export default function Tools() {
 	const { c } = useTerminalTheme();

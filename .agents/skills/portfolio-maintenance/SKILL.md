@@ -7,15 +7,17 @@ description: Update Sushrit Pasupuleti’s Next.js portfolio, shared LaTeX résu
 
 Resolve paths from the repository root.
 
+Use the source map and generated-output boundaries in the repository `AGENTS.md`. Do not inspect the root HTML or `_next/` to understand application logic; they are tracked Pages output. For a consistency check, run `make check-repo` from the root.
+
 ## Update content and media
 
-- For accomplishments shared by the homepage and résumé, edit the `extra` array in `web/src/components/Sections/Extra/index.tsx`. Featured talk slides, photo alt text, and external links live in `SpeakingCarousel.tsx` in the same directory. The homepage’s `#tedx` link targets the Featured Talks section, which renders an independent carousel for each event.
-- Keep résumé-bound constants evaluable on their own. `resume/generate.js` extracts source literals from section files and evaluates each without module imports or local helpers. See the table in [README.md](../../../README.md) for the other shared constants. The résumé’s contact details, summary, and education live in the generator.
+- For accomplishments shared by the homepage and résumé, edit `extra` in `web/src/data/portfolio-content.json`. Experience, projects, skills, tools, and certificates are stored in the same module; the relevant section components render those arrays. Featured talk slides, photo alt text, and external links live in `web/src/components/Sections/Extra/SpeakingCarousel.tsx`; the homepage’s `#tedx` link targets the Featured Talks section, which renders an independent carousel for each event.
+- Keep résumé-bound content in the website-owned shared data described in [README.md](../../../README.md). `resume/generate.js` formats and validates that data; do not add résumé facts to the generator or edit generated `.tex`/`.pdf` files by hand.
 - Add source photos under `web/public/assets/` and reference them with `/assets/...` URLs. Keep the talk’s source link with its media. When changing the carousel, verify manual navigation, pause and playback, and reduced motion.
 
 ## Regenerate the résumé
 
-Run `node resume/generate.js` and review the `resume/resume.tex` diff. For the PDF served by the site, run `make -C resume default` with pdfLaTeX installed. The explicit `default` target compiles the PDF. Bare `make` selects the earlier `generate` target. Verify the PDF contains the changed text and that pagination still works. If compiling in place, keep LaTeX build logs and incidental changes to `resume.fls` out of the change.
+Run `node resume/generate.js` and review the `resume/resume.tex` diff. Use `node resume/generate.js --check` to verify the checked-in LaTeX is current without writing it. For the PDF served by the site, run `make -C resume default` with pdfLaTeX installed. Verify the PDF contains the changed text and that pagination still works. Keep LaTeX build logs and incidental changes to `resume.fls` out of the change.
 
 ## Refresh the GitHub Pages export
 

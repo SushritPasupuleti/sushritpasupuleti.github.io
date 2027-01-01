@@ -1,96 +1,63 @@
 #!/usr/bin/env node
-// generate.js — Reads data from web/src/components/Sections/* and generates resume.tex
-// Usage: node generate.js
+// generate.js — Formats website-owned portfolio content into resume.tex
+// Usage: node generate.js [--check]
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 
-const SECTIONS_DIR = path.join(__dirname, '..', 'web', 'src', 'components', 'Sections');
+const CONTENT_FILE = path.join(__dirname, '..', 'web', 'src', 'data', 'portfolio-content.json');
 const OUTPUT_FILE = path.join(__dirname, 'resume.tex');
+const DATA = JSON.parse(fs.readFileSync(CONTENT_FILE, 'utf-8'));
 
-// ═══════════════════════════════════════════════════════════
-// Hardcoded sections (not sourced from web/src/components).
-// Edit these directly as needed.
-// ═══════════════════════════════════════════════════════════
-
-const CONTACT = {
-	name: 'Sushrit Pasupuleti',
-	location: 'Hyderabad, Telangana, India',
-	portfolio: 'https://sushritpasupuleti.github.io/',
-	linkedin: 'https://www.linkedin.com/in/sushritpasupuleti',
-	github: 'https://github.com/SushritPasupuleti',
-	emails: ['sushrit.pk21@gmail.com', 'sushrit@skillshack.dev'],
-	phone: '+919182362040',
-};
-
-const SUMMARY = {
-	headline: 'Senior Manager at Lyric | Entrepreneur | TEDx Speaker | Blogger',
-	text: 'A technical and business-focused solo entrepreneur with 7+ years of experience building, managing, and scaling products. Quick to learn, adapt, and innovate to ensure product success.',
-	achievements: [
-		'Shipped 4+ enterprise-grade apps and websites with limited resources.',
-		'Built and scaled skillShack();, a global hub for programmers, reaching users in 130+ countries.',
-		'Part of the Microsoft for Startups Programme.',
-		'Frequent speaker at webinars and seminars, including a TedX talk at age 17.',
-	],
-	skillsSummary: [
-		'Product development, software engineering, DevOps, machine learning, data analysis, big data, system design.',
-		'User research, onboarding, feedback incorporation, agile development, digital publishing, writing, video production.',
-		'Graphic design, sales, marketing, webinars, motivational speaking.',
-	],
-	closing: 'I regularly participate in webinars to educate and motivate peers about starting their software journeys and entrepreneurship, while continuously upskilling in software development and product management.',
-	currentProject: 'Currently building my startup skillShack();, which is a community for software professionals looking to share the projects they are working on and get feedback. From side projects to startups!',
-};
-
-const EDUCATION = [
-	{ institution: 'Sreyas Institute of Engineering and Technology', location: 'Hyderabad, Telangana, India', degree: 'Bachelor of Computer Science', dates: '2017 -- 2021' },
-	{ institution: 'DAV Public School', location: 'Hyderabad, Telangana, India', degree: 'XII Grade', dates: '2015 -- 2017' },
-	{ institution: 'Bolton', location: 'Hyderabad, Telangana, India', degree: 'X Grade', dates: '2015' },
-];
-
-// ═══════════════════════════════════════════════════════════
-// Data Extraction — parses TSX files to pull out JS arrays
-// ═══════════════════════════════════════════════════════════
-
-function readSection(name) {
-	const filePath = path.join(SECTIONS_DIR, name, 'index.tsx');
-	try { return fs.readFileSync(filePath, 'utf-8'); }
-	catch (e) { console.error(`Could not read ${name}/index.tsx: ${e.message}`); return ''; }
-}
-
-function extractConst(source, varName) {
-	const re = new RegExp(`const\\s+${varName}[^=]*=\\s*`);
-	const m = source.match(re);
-	if (!m) { console.warn(`  Warning: ${varName} not found`); return null; }
-
-	const valStart = m.index + m[0].length;
-	let i = valStart, depth = 0;
-
-	while (i < source.length) {
-		const ch = source[i];
-		// skip single-line comment
-		if (ch === '/' && source[i + 1] === '/') { while (i < source.length && source[i] !== '\n') i++; continue; }
-		// skip multi-line comment
-		if (ch === '/' && source[i + 1] === '*') { i += 2; while (i < source.length - 1 && !(source[i] === '*' && source[i + 1] === '/')) i++; i += 2; continue; }
-		// skip string literal
-		if (ch === "'" || ch === '"') { const q = ch; i++; while (i < source.length && source[i] !== q) { if (source[i] === '\\') i++; i++; } i++; continue; }
-		// skip template literal
-		if (ch === '`') { i++; while (i < source.length && source[i] !== '`') { if (source[i] === '\\') i++; i++; } i++; continue; }
-		// track all bracket types
-		if (ch === '[' || ch === '{' || ch === '(') depth++;
-		if (ch === ']' || ch === '}' || ch === ')') {
-			depth--;
-			if (depth === 0) {
-				const literal = source.substring(valStart, i + 1);
-				try { return new Function('return ' + literal)(); }
-				catch (e) { console.error(`  Error evaluating ${varName}: ${e.message}`); return null; }
-			}
-		}
-		i++;
+function requireText(value, label) {
+	if (typeof value !== 'string' || value.trim() === '') {
+		throw new Error(`Portfolio content validation failed: ${label} must be a non-empty string.`);
 	}
-	console.warn(`  Warning: no matching bracket for ${varName}`);
-	return null;
 }
+
+function requireTextArray(value, label) {
+	if (!Array.isArray(value) || value.length === 0) {
+		throw new Error(`Portfolio content validation failed: ${label} must contain at least one item.`);
+	}
+	value.forEach((item, index) => requireText(item, `${label}[${index}]`));
+}
+
+function validateData(data) {
+	const { contact, resume, education } = data.profile || {};
+	if (!contact || !resume) throw new Error('Portfolio content validation failed: profile.contact and profile.resume are required.');
+	for (const key of ['name', 'location', 'portfolio', 'linkedin', 'github', 'phone']) requireText(contact[key], `profile.contact.${key}`);
+	requireTextArray(contact.emails, 'profile.contact.emails');
+	for (const key of ['headline', 'text', 'closing', 'currentProject']) requireText(resume[key], `profile.resume.${key}`);
+	requireTextArray(resume.achievements, 'profile.resume.achievements');
+	requireTextArray(resume.skillsSummary, 'profile.resume.skillsSummary');
+	if (!Array.isArray(education) || education.length === 0) throw new Error('Portfolio content validation failed: profile.education must contain at least one entry.');
+	for (const [index, entry] of education.entries()) {
+		for (const key of ['institution', 'location', 'degree', 'dates']) requireText(entry[key], `profile.education[${index}].${key}`);
+	}
+	if (!Array.isArray(data.skills?.resumeSections) || data.skills.resumeSections.length === 0) throw new Error('Portfolio content validation failed: skills.resumeSections must contain at least one section.');
+	for (const section of data.skills.resumeSections) {
+		requireText(section.label, 'skills.resumeSections[].label');
+		const source = section.source === 'tools' ? data.tools : data.skills;
+		requireTextArray(source?.[section.key], `skills.${section.key}`);
+	}
+	const collections = [
+		['workExperience', data.workExperience, ['organization', 'position', 'start', 'end']],
+		['projects', data.projects, ['product', 'position', 'start', 'end']],
+		['certificates', data.certificates, ['title', 'description']],
+		['extra', data.extra, []],
+	];
+	for (const [label, entries, requiredKeys] of collections) {
+		if (!Array.isArray(entries) || entries.length === 0) throw new Error(`Portfolio content validation failed: ${label} must contain at least one entry.`);
+		for (const [index, entry] of entries.entries()) for (const key of requiredKeys) requireText(entry[key], `${label}[${index}].${key}`);
+	}
+	requireText(data.certificatesSection.introduction, 'certificatesSection.introduction');
+	requireText(data.extraSection.title, 'extraSection.title');
+	requireText(data.extraSection.introduction, 'extraSection.introduction');
+	for (const key of ['keyAchievements', 'skillsAndExperience', 'technicalSkills', 'experience', 'education', 'projects', 'certifications']) requireText(data.resumeLabels[key], `resumeLabels.${key}`);
+}
+
+validateData(DATA);
 
 // ═══════════════════════════════════════════════════════════
 // LaTeX Helpers
@@ -129,7 +96,7 @@ function indent(n) { return '  '.repeat(n); }
 function genPreamble() {
 	return `%------------PACKAGES----------------
 % AUTO-GENERATED by resume/generate.js — do not edit by hand.
-% Source of truth: web/src/components/Sections/*/index.tsx
+% Source of truth: web/src/data/portfolio-content.json
 \\documentclass[a4paper,11pt]{article}
 
 \\usepackage{verbatim}
@@ -216,7 +183,7 @@ function genPreamble() {
 }
 
 function genContact() {
-	const c = CONTACT;
+	const c = DATA.profile.contact;
 	const emails = c.emails.map(e => `\\href{mailto:${e}}{\\uline{${esc(e)}}}`).join(' or ');
 	return `
 %-----------CONTACT DETAILS------------------
@@ -232,7 +199,7 @@ function genContact() {
 }
 
 function genSummary() {
-	const s = SUMMARY;
+	const s = DATA.profile.resume;
 	const achievements = s.achievements.map(a => `  \\item ${esc(a)}`).join('\n');
 	const skills = s.skillsSummary.map(sk => `  \\item ${esc(sk)}`).join('\n');
 	return `
@@ -246,14 +213,14 @@ ${esc(s.text)}
 
 \\vspace{0.5em}
 
-\\textbf{Key Achievements:}
+\\textbf{${esc(DATA.resumeLabels.keyAchievements)}:}
 \\begin{itemize}[leftmargin=0.15in]
 ${achievements}
 \\end{itemize}
 
 \\vspace{0.5em}
 
-\\textbf{Skills and Experience:}
+\\textbf{${esc(DATA.resumeLabels.skillsAndExperience)}:}
 \\begin{itemize}[leftmargin=0.15in]
 ${skills}
 \\end{itemize}
@@ -270,38 +237,26 @@ ${esc(s.currentProject)}
 }`;
 }
 
-function genSkills(skillsSource, toolsSource) {
-	const skillMap = [
-		{ label: 'Frontend', varName: 'frontendSkills', source: skillsSource },
-		{ label: 'Backend', varName: 'backendSkills', source: skillsSource },
-		{ label: 'Databases', varName: 'databaseSkills', source: skillsSource },
-		{ label: 'ML/AI/Data-Science', varName: 'mlSkills', source: skillsSource },
-		{ label: 'DevOps', varName: 'devopsSkills', source: skillsSource },
-		{ label: 'Testing', varName: 'testingSkills', source: skillsSource },
-		{ label: 'Project-Management', varName: 'toolsPM', source: toolsSource },
-		{ label: 'Misc', varName: 'miscSkills', source: skillsSource },
-		{ label: 'Tools', varName: 'tools', source: toolsSource },
-	];
+function genSkills() {
 
 	const rows = [];
-	for (const { label, varName, source } of skillMap) {
-		const arr = extractConst(source, varName);
-		if (!arr || !arr.length) { console.warn(`  Skipping skill row: ${label}`); continue; }
+	for (const section of DATA.skills.resumeSections) {
+		const source = section.source === 'tools' ? DATA.tools : DATA.skills;
+		const arr = source[section.key];
+		const label = section.label;
 		const items = arr.filter(s => s && s !== 'And More...').map(s => esc(String(s))).join(', ');
 		rows.push(`    \\resumeSectionType{${esc(label)}}{:}{${items}}`);
 	}
 
 	return `
 %--------------SKILLS------------------------
-\\section{\\LARGE{Technical Skills}}
+\\section{\\LARGE{${esc(DATA.resumeLabels.technicalSkills)}}}
   \\resumeHeadingListStart{}
 ${rows.join('\n')}
   \\resumeHeadingListEnd{}`;
 }
 
-function genExperience(source) {
-	const data = extractConst(source, 'workExperience');
-	if (!data || !data.length) return '\n% Experience: no data found\n';
+function genExperience(data) {
 
 	// Group consecutive entries by organization
 	const groups = [];
@@ -335,12 +290,12 @@ function genExperience(source) {
 
 	return `
 %-----------EXPERIENCE-----------------------
-\\section{\\LARGE{Experience}}
+\\section{\\LARGE{${esc(DATA.resumeLabels.experience)}}}
 ${blocks}`;
 }
 
 function genEducation() {
-	const blocks = EDUCATION.map(ed => {
+	const blocks = DATA.profile.education.map(ed => {
 		return `\\resumeHeadingListStart{}
     \\resumeQuadHeading{${esc(ed.institution)}}{${esc(ed.location)}}
     {${esc(ed.degree)}}{${ed.dates}}
@@ -349,13 +304,11 @@ function genEducation() {
 
 	return `
 %-----------EDUCATION-------------------------
-\\section{\\LARGE{Education}}
+\\section{\\LARGE{${esc(DATA.resumeLabels.education)}}}
   ${blocks}`;
 }
 
-function genProjects(source) {
-	const data = extractConst(source, 'projectsList');
-	if (!data || !data.length) return '\n% Projects: no data found\n';
+function genProjects(data) {
 
 	const blocks = data.map(proj => {
 		const name = esc(proj.product);
@@ -385,13 +338,11 @@ function genProjects(source) {
 
 	return `
 %-----------PROJECTS--------------------------
-\\section{\\LARGE{Projects}}
+\\section{\\LARGE{${esc(DATA.resumeLabels.projects)}}}
 ${blocks}`;
 }
 
-function genCertifications(source) {
-	const data = extractConst(source, 'coursesList');
-	if (!data || !data.length) return '\n% Certifications: no data found\n';
+function genCertifications(data) {
 
 	const items = data.map(cert => {
 		const name = esc(cert.title);
@@ -405,23 +356,21 @@ function genCertifications(source) {
 
 	return `
 %----------------CERTIFICATIONS--------------
-\\section{\\LARGE{Certifications}}
-  \\large{I usually teach myself things online over first-party Docs or FreeCodeCamp and avoid taking courses so that I can move at my pace. Sometimes however if a course is really good and worth the time I do get into it, like the ones below.}
+\\section{\\LARGE{${esc(DATA.resumeLabels.certifications)}}}
+  \\large{${esc(DATA.certificatesSection.introduction)}}
   \\resumeItemListStart{}
 ${items}
   \\resumeItemListEnd{}`;
 }
 
-function genAccomplishments(source) {
-	const data = extractConst(source, 'extra');
-	if (!data || !data.length) return '\n% Accomplishments: no data found\n';
+function genAccomplishments(data) {
 
 	const items = data.map(item => `\\resumeItem{${esc(item)}}`).join('\n');
 
 	return `
 %-----------------Accomplishments------------
-\\section{\\LARGE{Accomplishments/Brags/Hobbies}}
-\\large{Cool things I've done and things I like to do in my free time!}
+\\section{\\LARGE{${esc(DATA.extraSection.title)}}}
+\\large{${esc(DATA.extraSection.introduction)}}
 \\resumeItemListStart{}
 ${items}
 \\resumeItemListEnd{}`;
@@ -432,34 +381,40 @@ ${items}
 // ═══════════════════════════════════════════════════════════
 
 function main() {
-	console.log('Reading section data from web/src/components/Sections/ ...');
-
-	const skillsSource = readSection('Skills');
-	const toolsSource = readSection('Tools');
-	const workSource = readSection('WorkExperience');
-	const projectsSource = readSection('Projects');
-	const certsSource = readSection('Certificates');
-	const extraSource = readSection('Extra');
-
-	console.log('Generating LaTeX ...');
+	console.log('Generating LaTeX from web/src/data/portfolio-content.json ...');
 
 	const parts = [
 		genPreamble(),
 		'\n\n%__________________RESUME____________________\n\\begin{document}\n',
 		genContact(),
 		genSummary(),
-		genSkills(skillsSource, toolsSource),
-		genExperience(workSource),
+		genSkills(),
+		genExperience(DATA.workExperience),
 		genEducation(),
-		genProjects(projectsSource),
-		genCertifications(certsSource),
-		genAccomplishments(extraSource),
+		genProjects(DATA.projects),
+		genCertifications(DATA.certificates),
+		genAccomplishments(DATA.extra),
 		'\n\n\\end{document}\n',
 	];
 
 	const tex = parts.join('\n');
+	if (process.argv.includes('--check')) {
+		const current = fs.existsSync(OUTPUT_FILE) ? fs.readFileSync(OUTPUT_FILE, 'utf-8') : '';
+		if (current !== tex) {
+			console.error(`${OUTPUT_FILE} is stale. Run node resume/generate.js to refresh it.`);
+			process.exitCode = 1;
+			return;
+		}
+		console.log(`${OUTPUT_FILE} is up to date.`);
+		return;
+	}
 	fs.writeFileSync(OUTPUT_FILE, tex, 'utf-8');
 	console.log(`Written to ${OUTPUT_FILE} (${tex.length} bytes)`);
 }
 
-main();
+try {
+	main();
+} catch (error) {
+	console.error(error.message);
+	process.exitCode = 1;
+}

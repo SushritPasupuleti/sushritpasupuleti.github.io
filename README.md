@@ -1,118 +1,81 @@
-# Sushrit's Portfolio and Resume
+# Sushrit's Portfolio and Résumé
 
-Personal portfolio website and resume, built with Next.js and hosted on GitHub Pages. The resume is generated as a PDF from the same data that powers the website, so there is a single source of truth for everything.
+Personal portfolio and résumé built from website-owned content. The Next.js application is in `web/`; GitHub Pages serves the checked-in static export from the repository root.
 
-## Repository structure
+## Repository map
 
-```
-web/        Next.js application (source of truth for all content)
-resume/     LaTeX resume generated from web/src/components/Sections/
-blogs/      Markdown blog posts
-assets/     Static assets copied into the build output
-```
-
-## Website
-
-The portfolio is a statically exported Next.js site. It is broken into sections, each of which lives in `web/src/components/Sections/`:
-
-- **WorkExperience** - employment history with position, organization, date range, and a list of responsibilities and technologies
-- **Projects** - personal and client projects with descriptions, tech stack tags, date ranges, and links
-- **Skills** - categorized technical skills (Frontend, Backend, Databases, ML/AI, DevOps, Testing, Misc)
-- **Tools** - tools and project-management software in use
-- **Certificates** - online courses and certifications with links
-- **Extra** - accomplishments, side interests, and miscellaneous achievements
-
-Each section is a plain TypeScript file that exports a React component and declares its data as a typed constant at the top of the file. The resume generator reads those same constants directly.
-
-### Blog
-
-Blog posts are written in Markdown and stored in `web/public/blogs/`. Each post is rendered via `web/pages/blogs/[slug].tsx` using `react-markdown`. Author information is stored in `web/public/blogs/authors.yml`. The blog index at `/blogs` lists all posts and supports client-side search.
-
-### Building and deploying
-
-```bash
-cd web
-make prepare
-```
-
-This runs `yarn build` (which statically exports the site to `web/out/`) and then copies the output into the repository root so GitHub Pages can serve it from `master`.
-
-For local development:
-
-```bash
-cd web
-yarn dev        # development server with hot reload
-yarn serve      # serve the static export locally
-```
-
-## Resume
-
-### How it works
-
-The resume is not written by hand. `resume/generate.js` is a Node.js script that:
-
-1. Reads each section file under `web/src/components/Sections/*/index.tsx`
-2. Parses the TypeScript source and evaluates the data constants (e.g. `workExperience`, `projectsList`, `frontendSkills`)
-3. Escapes all strings for LaTeX (handles special characters, strips emojis)
-4. Writes a complete `resume.tex` file from scratch
-
-A small set of data that has no equivalent on the website - contact details, the professional summary, and education - is hardcoded at the top of `generate.js` and should be updated there directly.
-
-The sections sourced from the website are:
-
-| Resume section | Source file | Variable(s) read |
+| Path | Role | Edit policy |
 |---|---|---|
-| Technical Skills | `Sections/Skills/index.tsx` | `frontendSkills`, `backendSkills`, `databaseSkills`, `mlSkills`, `devopsSkills`, `testingSkills`, `miscSkills` |
-| Tools | `Sections/Tools/index.tsx` | `tools`, `toolsPM` |
-| Experience | `Sections/WorkExperience/index.tsx` | `workExperience` |
-| Projects | `Sections/Projects/index.tsx` | `projectsList` |
-| Certifications | `Sections/Certificates/index.tsx` | `coursesList` |
-| Accomplishments | `Sections/Extra/index.tsx` | `extra` |
+| `web/pages/` | Next.js routes | Source |
+| `web/src/` | Components, themes, shared website content | Source |
+| `web/public/` | Public images, blog markdown, feeds and other site files | Source (some files are generated; see their scripts) |
+| `resume/generate.js` | LaTeX formatting from website-owned data | Source/tooling |
+| `resume/resume.tex`, `resume/resume.pdf` | Generated résumé artifacts | Regenerate; do not hand-edit content |
+| `web/out/` | Next.js static export staging directory | Temporary, ignored build output |
+| Root HTML, `_next/`, `assets/` | GitHub Pages deployment payload copied from `web/out/` | Generated but tracked; refresh with `make -C web prepare` |
+| `.agents/skills/` | Task-specific agent workflows | Source instructions |
 
-### Generating the PDF
+The source map for section content lives in [AGENTS.md](AGENTS.md). That file also explains which paths agents should avoid loading as context during ordinary source work.
 
-Prerequisites: Node.js and a working `pdflatex` installation (e.g. TeX Live or MacTeX).
+## Website development and Pages export
 
-```bash
-cd resume
-make
+From the repository root:
+
+```sh
+cd web
+yarn dev
 ```
 
-This runs `node generate.js` to produce `resume.tex`, then compiles it with `pdflatex`. The final PDF is written to `resume/resume.pdf`.
+To build and refresh the checked-in Pages deployment payload:
 
-To only regenerate the `.tex` file without compiling:
-
-```bash
-cd resume
-node generate.js
+```sh
+make -C web prepare
 ```
 
-### Keeping the resume in sync
+This runs the app build (RSS and reading-list cache generation plus Next.js static export) and copies `web/out/` into the repository root. Review the generated diff with the corresponding source changes. GitHub Pages needs both the changed source and the matching root export committed together.
 
-Because the generator reads the website's TypeScript source files directly, updating a section on the website and then running `make` in `resume/` is all that is needed to keep the resume current. There is no separate data file to maintain.
+## Website and résumé content source
 
-## AI
+Website section data and résumé-specific profile copy live in [portfolio-content.json](web/src/data/portfolio-content.json). Website section components import that file; the Node generator reads the same JSON and formats it as LaTeX. This avoids separate website and résumé copies.
 
-### Generating blog summaries
+| Content | JSON key |
+|---|---|
+| Contact, résumé summary, education | `profile.contact`, `profile.resume`, `profile.education` |
+| Skills and résumé skill row mapping | `skills.*`, `skills.resumeSections` |
+| Tools and project management tools | `tools.tools`, `tools.toolsPM` |
+| Work experience | `workExperience` |
+| Projects | `projects` |
+| Certificates and résumé introduction | `certificates`, `certificatesSection` |
+| Accomplishments and section heading/introduction | `extra`, `extraSection` |
+| Résumé section labels | `resumeLabels` |
 
-To generate OpenGraph summaries for the blog posts, run:
+`resume/resume.tex` and `resume/resume.pdf` are generated outputs. The generator validates required content and `--check` detects stale LaTeX without writing it.
 
-```bash
-make summaries
+```sh
+node resume/generate.js       # regenerate LaTeX
+node resume/generate.js --check # fail if generated LaTeX is stale
+make -C resume default        # regenerate LaTeX and compile the PDF
 ```
 
-### Generating audio versions of blogs
+The PDF is linked directly by the website, so include the refreshed PDF when résumé-bound content changes. `pdflatex` is required for PDF compilation.
 
-To generate audio versions of the blog posts, run:
+## Checks
 
-```bash
-make audio
+```sh
+make check-repo
+make check-theme
 ```
 
-### TODO
+`check-repo` validates expected checked-in Pages entry points and the linked résumé PDF, resolves local file references in the small set of root entry pages, checks generated résumé output, and checks palette text contrast. `check-theme` runs only the palette contrast calculation. The theme script checks six text/status foreground tokens against the `bg` and `surface` tokens in both modes; it does not inspect every rendered combination. These checks do not replace a full website build or manual browser review.
 
-- [x] An LLM-based tool to summarize the blogs for OpenGraph metadata.
-- [x] An LLM-based tool to generate audio versions of the blogs for accessibility and podcasting.
-    - [ ] Add AI-use disclosures to the blog posts that have AI-generated summaries/audio. And explain the local generation process.
-- [x] FIXME: When directly navigating to a blog URL, it's stuck on the loading screen.
-- [ ] Add [cusdis](https://cusdis.com/doc#/self-host/vercel) for comments on the blog posts.
+For visual and interaction review, check both light and dark modes, keyboard navigation, reduced motion, and narrow viewport behavior. The focused workflows in `.agents/skills/` document the evidence to collect for theme/color, accessibility, content, and export reviews.
+
+## Maintenance and publishing
+
+- Use [portfolio-maintenance](.agents/skills/portfolio-maintenance/SKILL.md) for content, résumé, and export workflows.
+- Use [portfolio-pages-publish](.agents/skills/portfolio-pages-publish/SKILL.md) whenever creating a commit. It requires building and refreshing the export, reviewing/staging matching output, and checking branch/remote state before pushing to `master`.
+- Preserve existing worktree changes. Stage only the files that belong to the requested change and its generated artifacts.
+
+## Other repository tools
+
+Root `Makefile` targets also generate blog summaries and audio. Those pipelines have separate model/dependency requirements; see `make help` or the target definitions before running them.
