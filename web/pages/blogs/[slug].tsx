@@ -61,6 +61,8 @@ const MermaidBlock = ({ chart, theme }: { chart: string; theme: "dark" | "defaul
       startOnLoad: false,
       securityLevel: "loose",
       theme,
+      htmlLabels: false,
+      flowchart: { htmlLabels: false },
     });
 
     if (!chart.trim() || !containerRef.current) return;
@@ -72,6 +74,14 @@ const MermaidBlock = ({ chart, theme }: { chart: string; theme: "dark" | "defaul
         const { svg } = await mermaidApi.render(`mermaid-${Math.random().toString(36).slice(2)}`, chart);
         if (!isCancelled && containerRef.current) {
           containerRef.current.innerHTML = svg;
+          const renderedSvg = containerRef.current.querySelector("svg");
+          if (renderedSvg) {
+            const { width } = renderedSvg.viewBox.baseVal;
+            if (width > 0) renderedSvg.setAttribute("width", `${Math.ceil(width)}px`);
+            renderedSvg.style.maxWidth = "none";
+            renderedSvg.style.maxHeight = "none";
+            renderedSvg.style.display = "block";
+          }
         }
       } catch (error) {
         if (!isCancelled && containerRef.current) {
@@ -87,7 +97,22 @@ const MermaidBlock = ({ chart, theme }: { chart: string; theme: "dark" | "defaul
     };
   }, [chart, theme]);
 
-  return <div ref={containerRef} style={{ margin: "1.25rem 0", overflowX: "auto" }} />;
+  return (
+    <div
+      ref={containerRef}
+      role="region"
+      aria-label="Diagram. Scroll horizontally or vertically to view all content."
+      tabIndex={0}
+      style={{
+        boxSizing: "border-box",
+        maxWidth: "100%",
+        maxHeight: "70vh",
+        margin: "1.25rem 0",
+        overflow: "auto",
+        overscrollBehavior: "contain",
+      }}
+    />
+  );
 };
 
 const LatexBlock = ({ value }: { value: string }) => {
