@@ -1,6 +1,6 @@
 ---
 name: portfolio-maintenance
-description: Update Sushrit Pasupuleti’s Next.js portfolio, shared LaTeX résumé content, or checked-in GitHub Pages export. Use for accomplishments, talks, projects, experience, and portfolio publishing preparation in this repository.
+description: Update Sushrit Pasupuleti’s Next.js portfolio, shared LaTeX résumé content, analytics coverage, or checked-in GitHub Pages export. Use for content, routes, interactions, tracking, and publishing preparation in this repository.
 ---
 
 # Maintain the portfolio and résumé
@@ -8,6 +8,8 @@ description: Update Sushrit Pasupuleti’s Next.js portfolio, shared LaTeX résu
 Resolve paths from the repository root.
 
 Use the source map and generated-output boundaries in the repository `AGENTS.md`. Do not inspect the root HTML or `_next/` to understand application logic; they are tracked Pages output. For a consistency check, run `make check-repo` from the root.
+
+When a change adds or alters a route, section, CTA, or user interaction, also follow [analytics-instrumentation](../analytics-instrumentation/SKILL.md). New visible UI should retain or add an analytics event; avoid sending user-entered values or raw URLs.
 
 ## Update content and media
 

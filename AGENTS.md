@@ -8,6 +8,7 @@ This repository contains Sushrit Pasupuleti's portfolio, résumé, and GitHub Pa
 |---|---|
 | Page structure and routes | `web/pages/` |
 | Shared UI, sections, styles, themes | `web/src/` |
+| Analytics events and privacy-safe tracking helpers | `web/src/analytics.ts` (global route and interaction listeners in `web/pages/_app.tsx`) |
 | Images, blog markdown, public files | `web/public/` |
 | Experience, projects, skills, tools, certificates, accomplishments | `web/src/data/portfolio-content.json` (components under `web/src/components/Sections/` render this data) |
 | Résumé profile, contact, education, and résumé-specific copy | `profile` and section metadata in `web/src/data/portfolio-content.json` |
@@ -15,6 +16,8 @@ This repository contains Sushrit Pasupuleti's portfolio, résumé, and GitHub Pa
 | Build and maintenance guidance | `README.md`, `web/Makefile`, `.agents/skills/` |
 
 Keep portfolio content in the existing terminal interface. Reuse `web/src/terminal-theme.ts`, `TuiBox`, and `TuiSectionHeader` where they fit.
+
+When adding or changing a page, route, CTA, or interaction, maintain analytics coverage with `.agents/skills/analytics-instrumentation/SKILL.md`. Preserve the shared route, click, section, scroll, download, RSS-click, and contact-copy hooks; add a named event for new user outcomes when the generic click event does not describe them.
 
 ## Source and generated output
 
@@ -35,4 +38,4 @@ Keep portfolio content in the existing terminal interface. Reuse `web/src/termin
 
 ## Skills
 
-Use `.agents/skills/portfolio-maintenance/SKILL.md` for content, résumé, and export maintenance. Use the focused review skills in `.agents/skills/` when the task calls for color-mode, accessibility, portfolio-content, or static-export review.
+Use `.agents/skills/portfolio-maintenance/SKILL.md` for content, résumé, and export maintenance. Use `.agents/skills/analytics-instrumentation/SKILL.md` when adding or changing page behavior or analytics events. Use the focused review skills in `.agents/skills/` when the task calls for color-mode, accessibility, portfolio-content, or static-export review.
