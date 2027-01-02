@@ -19,6 +19,14 @@ Most of my personal development time happens on weekends, which is inconvenient 
 
 In my earlier post about [using AI without losing the plot](/blogs/sustainable-ai-habits-for-every-engineer), I wrote about letting the tool help without handing over the steering wheel. Same idea, different scale. These days Codex can read the repo instructions, inspect the code, take a slice, run the checks, and bring me back something I can review. That beats asking for “a complete rewrite” and receiving a confident pile of code with the architectural equivalent of a shrug.
 
+The loop I try to follow is pretty simple:
+
+- Define the user outcome and the phase we are in.
+- Give Codex the relevant product context, repo instructions, contracts, and open questions.
+- Pick one vertical slice and write down how I will accept it.
+- Delegate independent tasks to the model that fits; keep coupled work with one owner.
+- Run the checks and real flows, inspect the diff and evidence, then accept the slice or feed the gaps back into the plan.
+
 I am less interested in how many lines I can generate than in how much useful work I can understand, test, and still explain next weekend. AI is a master at trying to do something meaningful for you and wrapping it in a perfect bow, but once you peel back the layers, you often find the details that actually matter for correctness and maintainability.
 
 [![xkcd 1513, “Code Quality”: a code review discovers that compiling is not the same as readable, maintainable code](https://imgs.xkcd.com/comics/code_quality.png)](https://xkcd.com/1513/)
@@ -49,7 +57,7 @@ The arrows show the order I am working through, not a claim that every box is do
 
 Passing a unit test does not mean a voter workflow makes sense to a real person. A local deployment rehearsal is not a production launch. I want the docs to say what is true, what evidence backs it up, and what is still a question mark. Codex is a lot less likely to invent the missing product if I put that context where it can find it.
 
-I use Codex with subagents using a division of labor, usually letting Terra or Luna handle specific tasks and rarely getting Sol involved. They are useful when I give them different jobs; three copies of the same agent making three versions of one feature is more of a very expensive focus group. I hand out bounded slices or investigations and bring the results back to the same plan and contracts. A swarm with a map and a traffic controller. Not three raccoons in a server room with write access.
+The `modernization` branch is almost a hundred commits ahead of `main`, so I do not ask one model to swallow the whole rebuild in one go. I route bounded work to Luna, Terra, and Sol through Codex. They are ChatGPT models with different strengths, not permanent job titles: Luna is fast and economical for simpler tasks, Sol is a strong everyday coding choice, and Terra is especially useful for visual understanding and computer use. So Luna might trace a small, well-scoped change or help expand a test matrix; Sol might implement a backend or contract slice; Terra can inspect a browser flow or compare screenshots. I still choose the task and define what counts as done. Three copies of the same model making three versions of one feature is a very expensive focus group. A swarm with a map and a traffic controller. Not three raccoons in a server room with write access.
 
 Before I send them off, I give them the plan, dependencies, relevant paths, contracts, checks, and the decisions that are still open. Then I split only the work that can really happen in parallel. One can inspect a migration while another looks at a UI flow, as long as they are not both editing the same boundary. They come back with pieces; I check whether the pieces fit. If a change is tightly coupled, it stays with one owner. Parallel work is great until it creates a merge conflict and a small committee to discuss the merge conflict.
 
@@ -76,6 +84,8 @@ flowchart TD
 ```
 
 The review is where I catch the parts that look tidy in a diff and weird in the product. I compare the change with the acceptance checks, read the test output, look at screenshots, and ask what edge case we forgot. Too big? Split it. Weak evidence? Run a better check. Wrong requirement? Fix the plan before asking the agents to build the wrong thing more efficiently. Ideally each lap leaves the code and my understanding a little better.
+
+One concrete payoff came from database migration work. A logical restore of migration 101 on PostgreSQL 18.7 reported two schema-drift failures: two polling-snapshot CHECK definitions deparsed differently after restore. The migration history looked fine; the schema contract did not. The tempting shortcut was to loosen the checker. Instead, migration 102 rewrote the equivalent bounds as separate comparisons, kept the strict catalog check, and added regression coverage for both definitions. Fresh, source, and restored databases then passed `migrate -action check`, and a disposable down/up rehearsal preserved the synthetic aggregates. The test caught the assumption that a migration which worked on the source database would necessarily round-trip cleanly. Fixing the SQL and proving the restored schema is clean was better than teaching the checker to look away.
 
 ## So, Who Is Actually Managing This Swarm?
 
