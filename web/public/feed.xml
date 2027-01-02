@@ -5,7 +5,7 @@
     <link>https://sushritpasupuleti.github.io/blogs</link>
     <description>Tech, programming, startups and more from Sushrit Pasupuleti.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 02 Jan 2027 13:58:54 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 14:33:38 GMT</lastBuildDate>
     <atom:link href="https://sushritpasupuleti.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>How I Use AI Agents to Stay on Top of My Game</title>
@@ -38,14 +38,8 @@
 <p>Braggi EMS is the biggest example. The old system had grown over time, and I wanted a cleaner foundation. This is not a coat of paint and a new logo pretending to be modernization: the <code>modernization</code> branch is almost a hundred commits ahead of <code>main</code>, with a Go API, PostgreSQL migrations, a Next.js app, shared TypeScript packages, an operational evaluator, and a durable worker. The plan also keeps “implemented” separate from “we have actually accepted this in browser, staging, under load, or production.” That distinction saves me from declaring victory because a local command printed green.</p>
 <p>The first useful thing I did was write down what the rebuild actually meant. The plan has dependencies and acceptance gates; the architecture docs spell out the contracts. Firebase verifies who you are, but the API gets role and affiliation scope from database grants. A browser sending <code>access=admin-pls</code> does not make it true. Migrations have one history, schema drift gets checked, and imports stage and validate before commit. Those are the fences. Without them an agent can build something that looks plausible and is still very much the wrong thing.</p>
 <p>The rebuild has moved in phases, roughly like this:</p>
-<pre><code class="language-mermaid">flowchart LR
-    A[Requirements] --&gt; B[Go API, identity and migration foundation]
-    B --&gt; C[Scoped data workflows and synthetic test affiliation]
-    C --&gt; D[Next.js vertical slices against API contracts]
-    D --&gt; E[Search, reports, workers and operational ML]
-    E --&gt; F[Recovery, performance and deployment rehearsals]
-    F --&gt; G[Browser, staging and release acceptance]
-</code></pre>
+<p><img src="https://sushritpasupuleti.github.io/assets/rss-diagrams/how-i-use-ai-to-stay-on-top-of-my-game-diagram-1.png" alt="How I Use AI Agents to Stay on Top of My Game diagram 1" width="900" style="display:block;width:100%;max-width:900px;height:auto;" /></p>
+
 <p>First I inventory the legacy workflows and agree on requirements. Then I build the foundation. The diagram is the map; the docs have the street names and all the caveats.</p>
 <p>The arrows show the order I am working through, not a claim that every box is done. There is plenty implemented, and still some browser paths, representative performance evidence, staging recovery ownership, business-policy sign-off, and hosted deployment acceptance to close. I keep those open gates visible because “works on my machine” has fooled me before. It is not a deployment strategy.</p>
 <p>Passing a unit test does not mean a voter workflow makes sense to a real person. A local deployment rehearsal is not a production launch. I want the docs to say what is true, what evidence backs it up, and what is still a question mark. Codex is a lot less likely to invent the missing product if I put that context where it can find it.</p>
@@ -53,22 +47,8 @@
 <p>Before I send them off, I give them the plan, dependencies, relevant paths, contracts, checks, and the decisions that are still open. Then I split only the work that can really happen in parallel. One can inspect a migration while another looks at a UI flow, as long as they are not both editing the same boundary. They come back with pieces; I check whether the pieces fit. If a change is tightly coupled, it stays with one owner. Parallel work is great until it creates a merge conflict and a small committee to discuss the merge conflict.</p>
 <p>I like vertical slices. One user capability might need a migration, API behavior, generated OpenAPI, a client flow, and tests. I would rather finish that whole path than leave myself a backend PR and a mysterious “wire it up” ticket for next weekend. The repo has Make targets for backend tests, web lint and type checks, browser tests, migration checks, schema contracts, and docs. The commands are there so I and the agents have something real to run, not “seems fine to me.”</p>
 <p>This is the loop that keeps the swarm grounded. The plan says what matters; agents take small jobs; tests and screenshots tell us what happened; I review it and either accept the slice, split it, or fix the plan. Then we go around again. An agent can help make the product. It does not get promoted to product manager because I opened another terminal.</p>
-<pre><code class="language-mermaid">flowchart TD
-    Plan[Phased product plan] --&gt; Slice[Choose one vertical slice]
-    Slice --&gt; Contract[Write behavior and acceptance checks]
-    Contract --&gt; Split{Independent work?}
-    Split --&gt;|Yes| Agents[Delegate bounded tasks to Luna, Terra and Sol]
-    Split --&gt;|No| Lead[Keep the coupled change with one owner]
-    Agents --&gt; Tests[Write tests, then implement]
-    Lead --&gt; Tests
-    Tests --&gt; Evidence[Run checks, browser flows and accessibility review]
-    Evidence --&gt; Review[Review diff, outputs, screenshots and artifacts]
-    Review --&gt; Decision{Does evidence meet the slice?}
-    Decision --&gt;|Yes| Update[Update plan and docs; choose next slice]
-    Decision --&gt;|No| Feedback[Record gaps and give agents focused feedback]
-    Feedback --&gt; Slice
-    Update --&gt; Slice
-</code></pre>
+<p><img src="https://sushritpasupuleti.github.io/assets/rss-diagrams/how-i-use-ai-to-stay-on-top-of-my-game-diagram-2.png" alt="How I Use AI Agents to Stay on Top of My Game diagram 2" width="422" style="display:block;width:100%;max-width:422px;height:auto;" /></p>
+
 <p>The review is where I catch the parts that look tidy in a diff and weird in the product. I compare the change with the acceptance checks, read the test output, look at screenshots, and ask what edge case we forgot. Too big? Split it. Weak evidence? Run a better check. Wrong requirement? Fix the plan before asking the agents to build the wrong thing more efficiently. Ideally each lap leaves the code and my understanding a little better.</p>
 <p>One concrete payoff came from database migration work. A logical restore of migration 101 on PostgreSQL 18.7 reported two schema-drift failures: two polling-snapshot CHECK definitions deparsed differently after restore. The migration history looked fine; the schema contract did not. The tempting shortcut was to loosen the checker. Instead, migration 102 rewrote the equivalent bounds as separate comparisons, kept the strict catalog check, and added regression coverage for both definitions. Fresh, source, and restored databases then passed <code>migrate -action check</code>, and a disposable down/up rehearsal preserved the synthetic aggregates. The test caught the assumption that a migration which worked on the source database would necessarily round-trip cleanly. Fixing the SQL and proving the restored schema is clean was better than teaching the checker to look away.</p>
 <h2>So, Who Is Actually Managing This Swarm?</h2>
@@ -92,19 +72,8 @@
 <p>It can feel like paperwork, sure. But the plan, architecture notes, API contracts, agent instructions, and Make targets are also the context I would otherwise have to paste into chat again and again. Repo skills like <code>ems-api-slice</code>, <code>ems-client-slice</code>, and <code>ems-import-and-seed</code> are basically little “remember this before you start” cards for auth, the right client app, and real vs. synthetic data. They do not replace reading the code. They do make it less likely I have to explain, for the fourth time, why the prototype is not the production client.</p>
 <h2>The Homelab Has to Work After I Close the Terminal</h2>
 <p>The <a href="https://github.com/SushritPasupuleti/homelab">homelab repository</a> has been another fun weekend project. It is a Kubernetes stack for AI, automation, media, and monitoring, with local DNS, HTTPS ingress, and a little control TUI for the stuff I always forget how to do. The request path is intentionally boring: LAN DNS points <code>*.homelab.home.arpa</code> at the host, ingress-nginx terminates HTTPS with my local CA, and Kubernetes service DNS takes it from there. Boring is good. I have enough exciting failure modes already.</p>
-<pre><code class="language-mermaid">flowchart LR
-    Client[LAN browser or device] --&gt; DNS[AdGuard Home / LAN DNS]
-    DNS --&gt; Ingress[Ingress NGINX + local TLS CA]
-    Ingress --&gt; AI[Open WebUI / Ollama]
-    Ingress --&gt; Lab[Unsloth API + Studio]
-    Ingress --&gt; Agent[Hermes + OpenSERP]
-    Ingress --&gt; Ops[Prometheus / Grafana / Uptime Kuma]
-    Ingress --&gt; Home[Home Assistant + media apps]
-    TUI[Homelab Control TUI] --&gt; K8s[Kubernetes API]
-    AI --&gt; GPU[NVIDIA GPU when available]
-    Lab --&gt; GPU
-    Native[vLLM / llama.cpp on host] --&gt; GPU
-</code></pre>
+<p><img src="https://sushritpasupuleti.github.io/assets/rss-diagrams/how-i-use-ai-to-stay-on-top-of-my-game-diagram-3.png" alt="How I Use AI Agents to Stay on Top of My Game diagram 3" width="900" style="display:block;width:100%;max-width:900px;height:auto;" /></p>
+
 <p>The GPU path is optional, because I do not want the whole lab to fall over just because a GPU is busy or unavailable. Ollama can use NVIDIA when it is there and fall back to CPU; Unsloth has a CPU mode; native vLLM is opt-in, and llama.cpp can serve GGUFs. Models are shared with the Unsloth workspace. My Bubble Tea TUI handles Deployments and StatefulSets, can reset the Unsloth password, and can install or list Ollama models. It is mostly a way to stop Googling my own commands after I have not touched the cluster for three weeks.</p>
 <p>The network edge is part of the app. <code>home.arpa</code> is local scope, so there is a local root CA and wildcard certificate; each client has to trust that CA for browser warnings to go away. The root key stays in ignored local storage. Persistent data, DNS, ingress, and certificate renewal are documented because “it worked on the node once” is not a runbook. A 404 is often a hostname or route problem; a scary certificate warning can mean the client does not trust the local CA, even when TLS is enabled. There, now the homelab has a troubleshooting section in the blog too.</p>
 <p>This is a different beast from a web feature. DNS, certificates, storage, GPUs, and services all get a vote. I use AI to reason through config and troubleshooting, but I still write down how I set it up so future-me does not have to reverse engineer past-me. Getting the cluster to start once is the easy part. Getting it to start again after I have forgotten everything is the actual feature.</p>
@@ -112,26 +81,8 @@
 <h2>Building an MoE to Learn the Parts</h2>
 <p>The project that has taught me the most lately is <a href="https://github.com/SushritPasupuleti/homebrew-moe">homebrew-moe</a>. The name is pretty literal: it is my attempt to build a text-only mixture-of-experts model from scratch and learn what all the diagrams in the papers are actually talking about. The repo has the model definitions, parameter accounting, data prep, training, evaluation, and generation. The default design is around 3.8B parameters; I also generate a smaller profile so I can experiment without borrowing a data center.</p>
 <p>Here is the shape of the learning loop and the model path:</p>
-<pre><code class="language-mermaid">flowchart TD
-    Config[Model YAML] --&gt; Budget[Inspect parameter budget]
-    Recipe[Dataset recipe] --&gt; Docs[Capture JSONL documents]
-    Docs --&gt; Pack[Tokenize and pack uint16 blocks]
-    Budget --&gt; Check[Preflight model, data and device]
-    Pack --&gt; Check
-    Check --&gt; Train[Train with CUDA, MPS or CPU-safe checks]
-    Train --&gt; Weights[Checkpoint]
-    Weights --&gt; Eval[Evaluate perplexity]
-    Weights --&gt; Generate[Generate samples]
+<p><img src="https://sushritpasupuleti.github.io/assets/rss-diagrams/how-i-use-ai-to-stay-on-top-of-my-game-diagram-4.png" alt="How I Use AI Agents to Stay on Top of My Game diagram 4" width="900" style="display:block;width:100%;max-width:900px;height:auto;" /></p>
 
-    Tokens[Input token IDs] --&gt; Embed[Token embedding]
-    Embed --&gt; Stack[Decoder stack]
-    Stack --&gt; Dense[5 dense blocks]
-    Stack --&gt; MoE[3 MoE blocks]
-    MoE --&gt; Router[Router selects top 2 of 5 experts per token]
-    Router --&gt; Experts[Selected expert feed-forward layers]
-    Dense --&gt; Logits[Next-token logits]
-    Experts --&gt; Logits
-</code></pre>
 <p>The top half is the practical path: config and data meet at preflight before I spend accelerator time, then a checkpoint can be evaluated or sampled. The bottom half is the bit I wanted to understand. Five blocks are dense; three use MoE; each router picks two of five experts for a token. “Sparse compute over a larger parameter budget” sounds tidy until you have to implement the router and find out what the numbers mean for memory.</p>
 <p>I wanted to build this from scratch because reading about MoE models only gets me so far. Implementing the router, expert layers, data packing, and training path forces me to understand the tradeoffs. Why are only some experts active for each token? How do parameter counts relate to memory? What does the data pipeline actually hand to the model? Those questions become much easier to reason about when I can inspect and change the code.</p>
 <p>AI helps me get through unfamiliar bits, but I am trying to learn the system, not just get it to run. I ask for an explanation, make a small test, and then look at what the code is actually doing. There are CPU-safe inspection and parameter checks, config and data tests, and small forward-pass tests. One tiny model test checks that the parameter estimate matches the count, logits have the right shape and finite values, and router losses are scalar. Other tests check CUDA-to-MPS device selection and reject a backend that is not available. Useful evidence, yes. Proof that I trained a good model? Absolutely not.</p>
@@ -178,11 +129,8 @@
 <hr>
 <h2>Running a Sprint</h2>
 <p>The Design Sprint replaces the traditional build-and-launch cycle with a high-speed shortcut:</p>
-<pre><code class="language-mermaid">graph LR
-    A[Idea] --&gt; B[Prototype]
-    B --&gt; C[Test]
-    C --&gt; D[Learn]
-</code></pre>
+<p><img src="https://sushritpasupuleti.github.io/assets/rss-diagrams/book-review-sprint-diagram-1.png" alt="Book Review: Sprint: How to Solve Big Problems and Test New Ideas in Just Five Days diagram 1" width="900" style="display:block;width:100%;max-width:900px;height:auto;" /></p>
+
 <p>Instead of spending months developing a minimum viable product (MVP) to test viability in the market, a cross-functional team of 7 or fewer people dedicates five distraction-free days (10 AM to 5 PM) to focus on a single high-stakes problem.</p>
 <h3>Prerequisites</h3>
 <p>Make sure that your stakeholders and resources are sorted out before commencing a sprint. Here&#39;s what you need to have in place:</p>
